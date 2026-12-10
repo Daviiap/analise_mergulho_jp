@@ -7,282 +7,403 @@
 <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="%2303045e"/><path d="M24 30a8 8 0 0 1 16 0" fill="none" stroke="%23fff" stroke-width="3"/><path d="M12 36c3.3 0 3.3-2.5 6.7-2.5s3.3 2.5 6.6 2.5 3.4-2.5 6.7-2.5 3.3 2.5 6.7 2.5 3.3-2.5 6.6-2.5 3.4 2.5 6.7 2.5" fill="none" stroke="%23fff" stroke-width="3" stroke-linecap="round"/></svg>'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <style>
 :root{
-  /* Site: paleta azul "Ocean Blue Serenity" (coolors.co): 03045E 023E8A 0077B6 0096C7 00B4D8 48CAE4 90E0EF ADE8F4 CAF0F8.
-     Indicadores (veredictos e critérios): escala verde → amarelo → vermelho. */
-  --paper:#f6fbfd;--card:#fff;--ink:#03045e;--muted:#56628a;--rule:#d5e7f0;--panel:#e9f7fb;--accent:#0077b6;
-  --exc:#17784a;--bom:#4fae6f;--regular:#e9b949;--ruim:#e5733f;--pess:#b3261e;--indef:#a7b1bd;
-  --on-exc:#fff;--on-bom:#0b2615;--on-regular:#3a2a05;--on-ruim:#2b0f04;--on-pess:#fff;--on-indef:#1d2433;
-  --hero:#023e8a;
-  --warn:#e9b949;
-  --verde-bg:#e2f2e6;--verde-fg:#1d5e35;--amarelo-bg:#fdf3d8;--amarelo-fg:#7a5a10;
-  --vermelho-bg:#fbe5dc;--vermelho-fg:#9a3d1b;--cinza-bg:#eef1f4;--cinza-fg:#56628a;
+  /* Descida: cada seção é uma faixa de profundidade.
+     Superfície (espuma com luz de sol) → meia-água (turquesa) → fundo (mar fundo e abismo). */
+  --sup-1:#f4fbf9;--sup-2:#e2f4f0;--meia-1:#d3eee9;--meia-2:#a6dbd3;--meia-th:#c6e8e2;--fundo-1:#0e3a46;--fundo-2:#071f27;
+  --ink:#08303a;--muted:#47666c;--rule:rgba(8,48,58,.12);--accent:#16857f;--sol:#f2c14e;
+  --claro:#ddf2ee;--claro-2:#9fc9c2;--turq:#7fe0d4;
+  --exc:#1f7a55;--bom:#4fae7c;--regular:#e6b94a;--ruim:#e07f4f;--pess:#b6402f;--indef:#a3b3b5;
+  --on-exc:#fff;--on-bom:#082a19;--on-regular:#3a2a05;--on-ruim:#2b0f04;--on-pess:#fff;--on-indef:#1d2a2e;
+  --warn:#e6b94a;
+  --verde-bg:#dcefe3;--verde-fg:#1d5e3c;--amarelo-bg:#fbf0d2;--amarelo-fg:#76580f;
+  --vermelho-bg:#f9e0d4;--vermelho-fg:#93391a;--cinza-bg:#e8eeee;--cinza-fg:#4d6b70;
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color-scheme:light;color:var(--ink);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif;
-  font-variant-numeric:tabular-nums}
-main{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo-2);color:var(--ink);font:15.5px/1.55 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 a{color:var(--accent)}
-.serif{font-family:Fraunces,Georgia,serif;font-optical-sizing:auto}
 svg.i{width:1em;height:1em;vertical-align:-.14em;flex:none}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+h1,h2{font-family:var(--disp);font-optical-sizing:auto;margin:0}
+p{margin:0}
+.cx{max-width:1080px;margin:0 auto;padding:0 28px}
+.quiet{background:none;border:0;color:var(--accent);padding:0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.note{font-size:14px;color:var(--muted)}
 
-/* cabeçalho */
-.mast{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 32px;
-  padding:40px 0 22px;border-bottom:2px solid var(--ink)}
-.kicker{margin:0 0 6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-h1{margin:0;font:650 clamp(30px,5vw,46px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.01em}
-.brand{display:flex;align-items:center;gap:16px}
-.logo{width:clamp(40px,5vw,52px);height:auto;flex:none}
-.sub{margin:8px 0 0;color:var(--muted);max-width:52ch}
-button{font:inherit;cursor:pointer}
-.quiet{background:none;border:0;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:3px}
-#status{font-size:13px;color:var(--muted);margin:0;text-align:right}
+/* ---------- superfície */
+.faixa.sup{position:relative;background:radial-gradient(900px 460px at 90% -10%,rgba(242,193,78,.26),transparent 62%),
+  linear-gradient(var(--sup-1),var(--sup-2))}
+.mast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:22px 0 0}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:auto;flex:none}
+h1{font:700 20px/1.1 var(--disp);font-stretch:90%;letter-spacing:-.01em}
+h1 small{display:block;font:500 13.5px/1.3 Figtree,sans-serif;color:var(--muted);letter-spacing:0;margin-top:2px}
+#status{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #status:empty{display:none}
-#status.erro{color:var(--ruim)}
-.avisos{margin:16px 0 0;padding:10px 14px;background:var(--amarelo-bg);color:var(--amarelo-fg);font-size:13px}
+#status.erro{color:var(--vermelho-fg)}
+.avisos{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--amarelo-bg);color:var(--amarelo-fg);font-size:13.5px}
 .avisos:empty{display:none}
+.erro-box{margin:18px 0 0;padding:16px 20px;border-radius:16px;background:var(--vermelho-bg);color:var(--vermelho-fg);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.erro-box:empty{display:none}
+.btn{border:1.5px solid currentColor;background:transparent;border-radius:999px;padding:7px 18px;font-weight:600;font-size:14px}
 
-/* seções */
-section.blk-s{margin-top:44px}
-.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:16px}
-h2{margin:0;font:600 22px/1.2 Fraunces,Georgia,serif}
-.note{font-size:13px;color:var(--muted);margin:0}
+.topo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px 48px;align-items:center;padding:44px 0 8px}
+.carregando{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:16px}
+.carregando[hidden]{display:none}
+.giro{width:24px;height:24px;border-radius:50%;border:3px solid var(--rule);border-top-color:var(--accent);flex:none;animation:giro .9s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.giro{animation-duration:2.5s}}
 
-/* próxima boa janela */
-.hero{margin-top:28px;background:var(--card);border:1px solid var(--rule);border-radius:10px;
-  box-shadow:0 1px 3px rgba(3,4,94,.06);display:grid;grid-template-columns:minmax(240px,340px) 1fr;overflow:hidden;
-  cursor:pointer}
-.hero:empty{display:none}
-.hero .main{background:var(--hero);color:#fff;padding:22px 26px}
-.hero .main p{margin:0}
-.hero .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-.hero .t{font:650 52px/1.02 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:8px 0 8px!important}
-.hero .t small{display:block;font-size:22px;font-weight:500;letter-spacing:0;opacity:.85}
-.hero .when{font-size:17px;font-weight:600}
-.hero .v{margin-top:14px!important;font-size:13px}
-.pill{display:inline-block;background:var(--c);color:var(--on);font-weight:600;letter-spacing:.06em;text-transform:uppercase;
-  font-size:12px;padding:3px 10px;border-radius:999px;margin-right:4px}
-.hero .v small{font-weight:400;letter-spacing:0;text-transform:none;opacity:.85}
-.hero dl{margin:0;padding:22px 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px 24px;align-content:center}
-.hero dt{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
-.hero dd{margin:2px 0 0;font:600 26px/1.1 Fraunces,Georgia,serif}
-.hero dd small{display:block;font:400 13px/1.4 "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margin-top:3px}
-.hero .dot:not([class*="d-"]){display:none}
-.hero .why{grid-column:1/-1;margin:0;font-size:14px;color:var(--muted)}
+.melhor:empty{display:none}
+.melhor .rot{font-size:16px;font-weight:600;color:var(--accent)}
+.manchete{font:700 clamp(52px,7.4vw,88px)/.92 var(--disp);font-stretch:78%;letter-spacing:-.035em;margin:10px 0 16px}
+.manchete small{display:block;font:500 23px/1.2 var(--disp);font-stretch:100%;letter-spacing:-.01em;color:var(--muted);margin-bottom:6px}
+.melhor .janela{font-size:19px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.melhor .janela span{flex-basis:100%;font-size:14.5px;font-weight:400;color:var(--muted)}
+.melhor .ver{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}
+.pill{display:inline-block;background:var(--c);color:var(--on);font-weight:700;font-size:13.5px;padding:3px 13px;border-radius:999px}
+.numeros{margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px 20px;
+  padding:16px 0;border-block:1px solid var(--rule)}
+.numeros dt{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.numeros dd{margin:2px 0 0;font:700 22px/1.1 var(--disp);font-stretch:90%}
+.numeros dd small{display:block;font:400 12.5px/1.4 Figtree,sans-serif;color:var(--muted);margin-top:2px}
+.numeros .dot:not([class*="d-"]){display:none}
+.melhor .why{margin-top:14px;font-size:14.5px;color:var(--muted);max-width:60ch}
+.acao{display:inline-flex;align-items:center;margin-top:20px;border:0;border-radius:999px;padding:11px 22px;font-weight:600;font-size:15px;
+  background:var(--ink);color:#fff;text-decoration:none;transition:background .15s}
+.acao:hover{background:var(--accent)}
 
-/* destaques */
-.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.daycard{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--c);border-radius:8px;
-  padding:14px 16px 8px;box-shadow:0 1px 3px rgba(3,4,94,.05)}
-.daycard header{margin-bottom:6px}
-.daycard header small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.daycard header b{font:650 34px/1.05 Fraunces,Georgia,serif;letter-spacing:-.01em}
-.win{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;background:none;border:0;
-  border-top:1px solid var(--rule);padding:9px 0;color:inherit;text-align:left}
-.win:hover .hr,.win:focus-visible .hr{color:var(--accent)}
-.win .hr{font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px}
-.win .hr sup{font-size:9px;font-weight:500}
-.win .hr svg{color:var(--muted)}
-.win .mm{font-size:13px;color:var(--muted)}
-.empty{color:var(--muted);font-size:14px;padding:12px 0;margin:0}
-.vtxt{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.vtxt::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--indef))}
-.vtxt small{font-size:inherit;font-weight:500;letter-spacing:0;text-transform:none;opacity:.75}
-.mv{display:flex;flex-direction:column;gap:3px}.mv .vtxt{font-size:11px}.mv .vtxt::before{width:8px;height:8px}
-.eixos{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px!important}
-.hero .eixos .vtxt::before{box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
-.det .grp{grid-column:1/-1;padding-top:6px;border-top:1px solid var(--rule)}
-.det .grp:first-child{border-top:0;padding-top:0}.det .grp:empty{padding:0}
+/* corte do recife: o nível da água da melhor janela sobre o recife */
+.corte{margin:0}
+.corte svg{display:block;width:100%;height:auto;border-radius:28px}
+.corte figcaption{font-size:13px;color:var(--muted);margin-top:10px;padding:0 6px}
+.c-areia{fill:#e6dcbc}
+.c-recife{fill:#6f6450}.c-rocha{fill:#8b7c62}
+.c-alga{fill:none;stroke:#2e7d5b;stroke-width:3;stroke-linecap:round}
+.c-coral{fill:#e07f4f}.c-coral.am{fill:#f2c14e}.c-coral.rs{fill:#d66a8a}
+.c-estrela{fill:#fff;opacity:.75}
+.corte.noite .c-limt{fill:#f2c14e}.corte.noite .c-lim{stroke:#f2c14e}
+.c-agua{fill:url(#c-grad)}
+.c-sup{fill:none;stroke:#fff;stroke-width:2;stroke-opacity:.8}
+.c-peixe{fill:#0e3a46;opacity:.3}
+.c-lim{stroke:#a07410;stroke-width:1.3;stroke-dasharray:4 5}
+.c-limt{fill:#85600c;font:600 12px Figtree,sans-serif}
+.c-nivel{fill:#08303a;font:700 18px "Bricolage Grotesque",sans-serif}
+.c-sol{fill:#f2c14e}.c-brilho{fill:#f2c14e;opacity:.22}.c-lua{fill:#f1ecd2}
+@media (prefers-reduced-motion:no-preference){
+  /* estado final é o normal: sem animação, a água já está no nível certo */
+  .corte .agua{animation:vazante 1.9s .25s cubic-bezier(.3,.6,.25,1) backwards}
+}
+@keyframes vazante{from{transform:translateY(-64px)}}
+
+/* outras janelas */
+.outros{padding:48px 0 0}
+.outros[hidden]{display:none}
+.outros h2{font:700 26px/1.15 var(--disp);font-stretch:88%;letter-spacing:-.015em;margin-bottom:14px}
+.lista-dias{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lista-dias li.novo-dia{margin-top:8px}
+.ld{width:100%;display:grid;grid-template-columns:96px 150px 104px minmax(0,1fr) auto;align-items:center;gap:6px 16px;
+  padding:12px 18px;border:1px solid rgba(8,48,58,.07);border-radius:16px;background:rgba(255,255,255,.6);text-align:left;
+  transition:background .15s,border-color .15s}
+.ld:hover{background:#fff;border-color:rgba(8,48,58,.14)}
+.ld-data{display:flex;flex-direction:column;line-height:1.1;font-size:12.5px;color:var(--muted)}
+.ld-data b{font:700 20px/1.1 var(--disp);font-stretch:85%;color:var(--ink)}
+.ld-hora{font:700 17px/1.2 var(--disp);display:inline-flex;align-items:center;gap:7px}
+.ld-hora svg{color:var(--muted)}
+.ld-eixos{font-size:13.5px;color:var(--muted)}
+.ld-mare{font-size:14px;color:var(--muted);text-align:right}
+.vtxt{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700}
+.vtxt::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--indef));flex:none}
+.eixos{display:flex;flex-wrap:wrap;gap:4px 16px}
+
+.onda{display:block;width:100%;height:80px;margin-top:56px}
+
+/* ---------- meia-água */
+.faixa.meia{background:linear-gradient(var(--meia-1),var(--meia-2));padding:6px 0 90px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-h h2{font:700 30px/1.1 var(--disp);font-stretch:88%;letter-spacing:-.02em}
+.sec-h .note{flex-basis:100%;max-width:70ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:4px;background:var(--cell,var(--c));border:1px solid var(--cell-line,transparent)}
+
+/* linha d'água: a altura de cada baixa-mar do período */
+.linha{margin:0 0 28px;padding:18px 20px 14px;border-radius:24px;background:rgba(255,255,255,.4)}
+.linha .rolar{overflow-x:auto;scrollbar-width:thin}
+.linha svg{display:block;width:100%;min-width:560px;height:auto;overflow:visible}
+.linha figcaption{font-size:13px;color:var(--muted);margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.linha figcaption span{display:inline-flex;align-items:center;gap:6px}
+.l-recife{fill:rgba(8,48,58,.09)}
+.l-linha{fill:none;stroke:var(--fundo-1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.l-lim{stroke:#a07410;stroke-width:1.2;stroke-dasharray:3 4}
+.l-limt{fill:#85600c;font:600 10.5px Figtree,sans-serif}
+.l-dia{fill:var(--muted);font:500 10.5px Figtree,sans-serif;text-anchor:middle}
+.l-dia.fds{fill:var(--ink);font-weight:700}
+.l-sep{stroke:rgba(8,48,58,.08)}
+.pt{cursor:pointer;outline:none}
+.pt circle{fill:var(--c);stroke:#f4fbf9;stroke-width:2;transition:r .15s}
+.pt.noite circle:not(.alvo){stroke:var(--ink);stroke-width:1.5}
+.pt circle.alvo{fill:transparent;stroke:none}
+.pt:hover circle:not(.alvo),.pt:focus-visible circle:not(.alvo){r:7.5}
+.pt.prox circle:not(.alvo){r:7}
+.pt.sel circle:not(.alvo){r:8;stroke:var(--ink);stroke-width:2.5}
+.leg-dot{width:9px;height:9px;border-radius:50%;background:var(--regular);display:inline-block}
+.leg-dot.noite{background:transparent;border:1.5px solid var(--ink)}
+.leg-lim{width:14px;border-top:1.5px dashed #a07410;display:inline-block}
 
 /* calendário */
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:5px}
-.legend i{width:12px;height:12px;border-radius:3px;background:var(--cell,var(--c));border:1px solid var(--cell-line,transparent)}
-.cal-wrap{overflow-x:auto;margin:0 -20px;padding:0 20px 4px}
-table.cal{border-collapse:separate;border-spacing:3px;margin-left:-3px}
+.cal-wrap{overflow-x:auto;margin:0 -28px;padding:0 28px 4px}
+table.cal{border-collapse:separate;border-spacing:4px;margin-left:-4px}
 .cal th{font-weight:400}
-.cal thead th{font-size:11px;color:var(--muted);text-align:center;padding:0 0 4px;min-width:62px}
-.cal thead th b{display:block;font:600 18px/1.1 Fraunces,Georgia,serif;color:var(--ink)}
+.cal thead th{font-size:12px;color:var(--muted);text-align:center;padding:0 0 4px;min-width:54px;vertical-align:bottom}
+.cal thead th b{display:block;font:700 19px/1.1 var(--disp);font-stretch:85%;color:var(--ink)}
 .cal thead th.wkend b{color:var(--accent)}
-.cal tbody th{position:sticky;left:0;z-index:1;background:var(--paper);text-align:left;font-size:12px;
-  color:var(--muted);padding:0 8px 0 0;white-space:nowrap}
+.cal tbody th{position:sticky;left:0;z-index:1;background:transparent;text-align:left;font-size:12.5px;color:var(--muted);
+  padding:0 8px 0 0;white-space:nowrap}
 .cal td{padding:0;vertical-align:top}
-.stack{display:flex;flex-direction:column;gap:3px}
-.cell{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:58px;
-  border:1px solid var(--cell-line,transparent);border-radius:4px;padding:6px 4px;text-align:center;
-  background:var(--cell,var(--c));color:var(--cell-on,var(--on));gap:1px;
-  outline-offset:2px}
-.stack .cell:not(:only-child){min-height:44px;padding:3px 4px}
-.cell b{font-size:14px;font-weight:600}
+.stack{display:flex;flex-direction:column;gap:4px}
+.cell{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:62px;border:1px solid var(--cell-line,transparent);
+  border-radius:12px;padding:6px 4px;text-align:center;background:var(--cell,var(--c));color:var(--cell-on,var(--on));gap:1px}
+.stack .cell:not(:only-child){min-height:48px;padding:4px}
+.cell b{font:700 15px/1.15 var(--disp)}
 .cell span{font-size:11px;opacity:.9}
-.cell sup{font-size:9px;font-weight:500}
-.cell.sel{outline:2.5px solid var(--ink)}
-.none{display:flex;align-items:center;justify-content:center;height:100%;min-height:58px;border-radius:3px;
-  border:1px dashed var(--rule);color:var(--muted);font-size:12px}
+.cell em{font-style:normal;font-size:10.5px;font-weight:600;opacity:.85}
+.cell:hover{filter:brightness(.96)}
+.cell.sel{outline:2.5px solid var(--ink);outline-offset:2px}
+.none{display:flex;align-items:center;justify-content:center;height:100%;min-height:62px;border-radius:12px;
+  border:1px dashed rgba(8,48,58,.18);color:var(--muted);font-size:12px}
 .v-exc{--c:var(--exc);--on:var(--on-exc)}.v-bom{--c:var(--bom);--on:var(--on-bom)}
 .v-regular{--c:var(--regular);--on:var(--on-regular)}.v-ruim{--c:var(--ruim);--on:var(--on-ruim)}
 .v-pess{--c:var(--pess);--on:var(--on-pess)}.v-indef{--c:var(--indef);--on:var(--on-indef)}
-.v-regular{--cell:#fbefc9;--cell-on:#6b4d0e;--cell-line:#f2dd9c}
-.v-ruim{--cell:#fdeadf;--cell-on:#a3431a;--cell-line:#f6d3bf}
-.v-pess{--cell:#f2bdb7;--cell-on:#7a140e;--cell-line:#e8a39b}
-.v-indef{--cell:#f4f6f8;--cell-on:#8a94a6;--cell-line:#e4e8ee}
-.v-ruim .cell b,.v-pess .cell b,.cell.v-ruim b,.cell.v-pess b{font-weight:500}
-.cell.v-exc,.cell.v-bom{box-shadow:0 1px 2px rgba(3,4,94,.18)}
+.v-regular{--cell:#faefc8;--cell-on:#664a0c;--cell-line:#ecd58f}
+.v-ruim{--cell:#f9d8c5;--cell-on:#8a3812;--cell-line:#ecb898}
+.v-pess{--cell:#e4a296;--cell-on:#5a0e06;--cell-line:#d48475}
+.v-indef{--cell:#eef2f2;--cell-on:#7b8f92;--cell-line:#dde6e6}
+.v-ruim .cell b,.v-pess .cell b,.cell.v-ruim b,.cell.v-pess b{font-weight:600}
+.cal thead th.hoje b,.vrow.hoje .vd b{color:var(--accent)}
+.cal thead th.hoje::before,.vrow.hoje .vd::before{content:"hoje";display:block;font-size:10.5px;font-weight:700;color:var(--ink);
+  background:var(--sol);border-radius:999px;padding:0 7px;margin:0 auto 3px;width:max-content}
+.vrow.hoje .vd::before{margin:0 0 3px}
 
-/* detalhe */
-.det{margin-top:18px;display:grid;grid-template-columns:minmax(200px,250px) 1fr minmax(260px,330px);gap:20px 36px;
-  border-top:3px solid var(--c);padding-top:16px}
-.det .when{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
-.det .big{font:600 40px/1.05 Fraunces,Georgia,serif;margin:2px 0 4px}
-.det .hr{font-size:16px;font-weight:600;margin:0 0 8px!important}.det .big small{font-size:16px;color:var(--muted)}
-.det p{margin:0}
-.det .why{margin:8px 0 0;font-size:14px}
-.det dl{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px 20px;align-content:start}
-.mapa{margin:0}
-.mapa svg{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)}
-.m-modos{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:2px;margin-bottom:8px;background:var(--card)}
-.m-modos button{border:0;background:none;color:var(--muted);font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px}
-.m-modos button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.mapa figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12.5px;color:var(--muted);margin-top:6px}
-.mapa figcaption b{color:var(--ink);margin-right:4px}
-.mapa figcaption small{width:100%;font-size:11.5px}
-.m-mar{fill:none}.m-terra{fill:#f3efe6}.m-costa{fill:none;stroke:#8fb7c9;stroke-width:1.2}
-.m-recife{fill:#b9d6e2;fill-opacity:.75;stroke:#94bccd;stroke-width:.6}
-.m-caribessa{fill:#0077b6;fill-opacity:.32;stroke:#0077b6;stroke-width:1.2}
-.m-lugar{font:500 11px "IBM Plex Sans",sans-serif;fill:#56628a}
-.m-rec{font:600 11.5px "IBM Plex Sans",sans-serif;fill:#023e8a;paint-order:stroke;stroke:#fff;stroke-width:3}
-.m-norte{fill:#03045e;font:600 9px "IBM Plex Sans",sans-serif}
-.m-setas path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.det dt{font-size:12px;color:var(--muted)}
-.det dd{margin:2px 0 0;font-weight:600;font-size:18px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.det dd small{font-size:13px}
-.det dd small{font-weight:400;color:var(--muted)}
+/* calendário vertical (celular) */
+.calv{display:none}
+.vhead,.vrow{display:grid;grid-template-columns:48px 1fr 1fr;gap:6px;align-items:stretch}
+.vhead{position:sticky;top:0;z-index:2;background:var(--meia-th);padding:8px 0;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--rule)}
+.vhead span{display:flex;align-items:center;gap:5px}
+.vrow{padding:3px 0}
+.vd{display:flex;flex-direction:column;justify-content:center;line-height:1.15;font-size:11.5px;color:var(--muted)}
+.vd b{font:700 20px/1.1 var(--disp);font-stretch:85%;color:var(--ink)}
+.vrow.wkend .vd b{color:var(--accent)}
+.calv .stack{height:100%}
+.calv .cell,.calv .stack .cell:not(:only-child){flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:baseline;
+  text-align:left;min-height:50px;padding:7px 10px;column-gap:6px;flex:1}
+.calv .cell b{font-size:16px}
+.calv .cell em{font-size:11.5px;width:100%}
+.calv .none{min-height:50px}
+
+/* ---------- fundo */
+.faixa.fundo{background:linear-gradient(var(--meia-2) 0,var(--fundo-1) 190px,var(--fundo-2) 100%);color:var(--claro);padding:180px 0 56px}
+.faixa.fundo .sec-h h2{color:#fff}
+.faixa.fundo .note{color:var(--claro-2)}
+.faixa.fundo .quiet,.faixa.fundo a{color:var(--turq)}
+details.more>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0 14px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary h2{font:700 30px/1.1 var(--disp);font-stretch:88%;letter-spacing:-.02em;color:#fff}
+details.more>summary h2::after{content:" +";color:var(--claro-2);font-weight:400}
+details.more[open]>summary h2::after{content:" −"}
+.scroll{overflow-x:auto;margin-top:12px}
+table.full{border-collapse:collapse;font-size:12.5px;width:max-content;min-width:100%}
+.full th{font-size:12px;font-weight:600;color:var(--claro-2);text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--claro-2);white-space:nowrap}
+.full td{padding:3px 8px;border-bottom:1px solid rgba(221,242,238,.1);white-space:nowrap}
+.full tbody.dia{border-top:1.5px solid rgba(221,242,238,.3)}
+.full td.data{vertical-align:middle;padding:6px 12px 6px 0;color:var(--claro-2);font-size:12px;border-right:1px solid rgba(221,242,238,.12)}
+.full td.data b{display:block;font:700 17px/1.1 var(--disp);color:#fff}
+.full td.hora{font-weight:600}
+.full td.ver{background:var(--c);color:var(--on);font-weight:700;font-size:11.5px}
+.verde{background:var(--verde-bg);color:var(--verde-fg)}.amarelo{background:var(--amarelo-bg);color:var(--amarelo-fg)}
+.vermelho{background:var(--vermelho-bg);color:var(--vermelho-fg)}.sem-dados{background:var(--cinza-bg);color:var(--cinza-fg)}
+footer{margin-top:64px;padding-top:16px;border-top:1px solid rgba(221,242,238,.15);font-size:13px;color:var(--claro-2);max-width:90ch}
+#resultado[hidden]{display:none}
+
+/* ---------- régua de profundidade (navegação) */
+.regua{display:none}
+@media (min-width:1280px){
+  .regua{display:flex;flex-direction:column;position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:20;
+    padding:8px;border-radius:18px;background:rgba(244,251,249,.82);backdrop-filter:blur(8px);box-shadow:0 4px 18px rgba(7,31,39,.14)}
+  .regua a{display:flex;flex-direction:column;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--muted);font-size:12px;line-height:1.2}
+  .regua a b{font:700 15px/1.1 var(--disp);color:var(--muted)}
+  .regua a:hover{background:rgba(8,48,58,.06)}
+  .regua a[aria-current="true"]{background:var(--ink);color:var(--claro)}
+  .regua a[aria-current="true"] b{color:#fff}
+}
+
+/* ---------- gaveta com as condições da janela */
+.veu{position:fixed;inset:0;z-index:25;background:rgba(7,31,39,.42);opacity:0;visibility:hidden;transition:opacity .2s}
+.veu.open{opacity:1;visibility:visible}
+html.travado,html.travado body{overflow:hidden}
+.gaveta{position:fixed;top:0;right:0;bottom:0;z-index:30;width:min(500px,100vw);overflow-y:auto;overscroll-behavior:contain;
+  background:var(--sup-1);padding:30px 30px 34px;box-shadow:-14px 0 40px rgba(7,31,39,.25);
+  transform:translateX(105%);visibility:hidden;transition:transform .26s ease-out,visibility 0s .26s}
+.gaveta.open{transform:none;visibility:visible;transition:transform .26s ease-out}
+.gaveta::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+@media (prefers-reduced-motion:reduce){.gaveta,.gaveta.open,.veu{transition:none}}
+.fechar{position:sticky;top:0;float:right;margin:-8px -10px 0 0;width:40px;height:40px;border:0;border-radius:50%;
+  background:rgba(8,48,58,.07);font-size:22px;line-height:1;z-index:2}
+.fechar:hover{background:rgba(8,48,58,.13)}
+.gaveta .when{font-size:15px;color:var(--muted)}
+.gaveta .big{font:700 48px/1 var(--disp);font-stretch:80%;letter-spacing:-.03em;margin:4px 0 12px}
+.gaveta .hr{font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px}
+.gaveta .note{margin-top:4px}
+.gaveta .ver{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14.5px}
+.gaveta .why{margin-top:12px;font-size:14.5px}
+.gaveta dl{margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+.gaveta .grp{grid-column:1/-1;padding-top:14px;border-top:1px solid var(--rule)}
+.gaveta .grp:first-child{border-top:0;padding-top:0}
+.gaveta dt{font-size:12.5px;color:var(--muted)}
+.gaveta dd{margin:2px 0 0;font:700 19px/1.2 var(--disp);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gaveta dd small{font:400 13px Figtree,sans-serif;color:var(--muted)}
+.gaveta .mapa{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
 .seta{width:1.05em;height:1.05em;vertical-align:-.18em;display:inline-block;flex:none}
 .dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--d,transparent)}
 .d-verde{--d:var(--bom)}.d-amarelo{--d:var(--warn)}.d-vermelho{--d:var(--ruim)}.d-sem-dados{--d:var(--indef)}
 
-/* tabela completa e notas */
-details.more{margin-top:44px;border-top:1px solid var(--rule)}
-details.more>summary{cursor:pointer;list-style:none;padding:14px 0;display:flex;justify-content:space-between;
-  align-items:baseline;gap:12px}
-details.more>summary::-webkit-details-marker{display:none}
-details.more>summary h2::after{content:" +";color:var(--muted);font-weight:400}
-details.more[open]>summary h2::after{content:" −"}
-.scroll{overflow-x:auto}
-table.full{border-collapse:collapse;font-size:12.5px;width:max-content;min-width:100%}
-.full th{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
-  text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
-.full td{padding:3px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
-.full tbody.dia{border-top:1.5px solid var(--muted)}
-.full td.data{vertical-align:middle;padding:6px 12px 6px 0;color:var(--muted);font-size:12px;border-right:1px solid var(--rule)}
-.full td.data b{display:block;font:600 17px/1.1 Fraunces,Georgia,serif;color:var(--ink)}
-.full td.hora{font-weight:600}
-.full td.ver{background:var(--c);color:var(--on);font-weight:600;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
-.verde{background:var(--verde-bg);color:var(--verde-fg)}.amarelo{background:var(--amarelo-bg);color:var(--amarelo-fg)}
-.vermelho{background:var(--vermelho-bg);color:var(--vermelho-fg)}.sem-dados{background:var(--cinza-bg);color:var(--cinza-fg)}
-pre{background:var(--panel);padding:12px;overflow:auto;font-size:11.5px;max-height:320px}
-footer{margin-top:48px;padding-top:14px;border-top:2px solid var(--ink);font-size:12px;color:var(--muted)}
-#resultado[hidden]{display:none}
+/* mapa */
+.mapa svg{display:block;width:100%;height:auto;border-radius:16px}
+.m-modos{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;margin-bottom:10px;background:#fff}
+.m-modos button{border:0;background:none;color:var(--muted);font-size:13px;font-weight:600;padding:5px 14px;border-radius:999px}
+.m-modos button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.mapa figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13px;color:var(--muted);margin-top:8px}
+.mapa figcaption b{color:var(--ink);margin-right:4px}
+.mapa figcaption .par{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;margin-right:6px}
+.mapa figcaption small{width:100%;font-size:12px}
+.m-mar{fill:none}.m-terra{fill:#e9e2c8}.m-costa{fill:none;stroke:#7fb9b3;stroke-width:1.2}
+.m-recife{fill:#a9d8cf;fill-opacity:.8;stroke:#86c2b7;stroke-width:.6}
+.m-caribessa{fill:#16857f;fill-opacity:.35;stroke:#16857f;stroke-width:1.2}
+.m-lugar{font:500 11px Figtree,sans-serif;fill:#47666c}
+.m-rec{font:700 11.5px Figtree,sans-serif;fill:#0e3a46;paint-order:stroke;stroke:#fff;stroke-width:3}
+.m-norte{fill:#08303a;font:700 9px Figtree,sans-serif}
+.m-setas path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
-/* calendário vertical (celular) */
-.calv{display:none}
-.vhead,.vrow{display:grid;grid-template-columns:46px 1fr 1fr;gap:4px;align-items:stretch}
-.vhead{position:sticky;top:0;z-index:2;background:var(--paper);padding:6px 0;font-size:12px;color:var(--muted);
-  border-bottom:1px solid var(--rule)}
-.vhead span{display:flex;align-items:center;gap:5px}
-.vrow{padding:3px 0}
-.vrow + .vrow{border-top:1px solid var(--rule)}
-.vd{display:flex;flex-direction:column;justify-content:center;line-height:1.15;font-size:11px;color:var(--muted)}
-.vd b{font:600 19px/1.1 Fraunces,Georgia,serif;color:var(--ink)}
-.vrow.wkend .vd b{color:var(--accent)}
-.calv .stack{height:100%}
-.calv .cell,.calv .stack .cell:not(:only-child){flex-direction:row;flex-wrap:wrap;justify-content:space-between;
-  align-items:baseline;text-align:left;min-height:48px;padding:6px 9px;column-gap:6px;flex:1}
-.calv .cell b{font-size:15px}
-.calv .cell em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;width:100%}
-.calv .none{min-height:48px}
-
-.fechar,.veu{display:none}
-
+/* ---------- telas menores */
+@media (max-width:900px){
+  .topo{grid-template-columns:1fr;padding-top:30px}
+  .ld{grid-template-columns:84px 140px 96px minmax(0,1fr) auto}
+}
 @media (max-width:760px){
-  body{font-size:14.5px}
-  main{padding:0 14px 40px}
-  .mast{padding:22px 0 16px;gap:14px}
-  .kicker{font-size:11px;letter-spacing:.1em}
-  h1{font-size:26px}
-  .brand{gap:12px}
-  .sub{font-size:14px;margin-top:6px}
-  #status{text-align:left}
-  section.blk-s{margin-top:30px}
-  .sec-h{margin-bottom:8px}
-  h2{font-size:20px}
-  .picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.daycard{padding:12px 10px 6px;min-width:0}.daycard header b{font-size:28px}
-  .win{grid-template-columns:auto 1fr;gap:4px 8px;padding:8px 0}.win .mv{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:2px 10px}
-  .win .mm{grid-row:1;grid-column:2;text-align:right;font-size:12px}.mv .vtxt{gap:4px;letter-spacing:.02em}
-  .hero{grid-template-columns:1fr;margin-top:20px}
-  .hero .main{padding:18px 18px}.hero .t{font-size:44px}
-  .hero dl{padding:16px 18px;grid-template-columns:1fr 1fr;gap:14px}
-  .hero dd{font-size:22px}
-  .legend{gap:4px 10px;font-size:11px}
-
+  body{font-size:15px}
+  .cx{padding:0 16px}
+  .mast{padding-top:16px}
+  h1{font-size:18px}
+  .manchete{font-size:58px}
+  .manchete small{font-size:20px}
+  .melhor .janela{font-size:17px}
+  .corte svg{border-radius:22px}
+  .outros h2,.sec-h h2,details.more>summary h2{font-size:24px}
+  .ld{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"data hora mare" "data ver ver" "data eixos eixos";
+    gap:2px 12px;padding:12px 14px}
+  .ld-data{grid-area:data;align-self:start;min-width:44px}
+  .ld-hora{grid-area:hora}.ld-mare{grid-area:mare}.ld .vtxt{grid-area:ver}.ld-eixos{grid-area:eixos;font-size:12.5px}
+  .onda{height:48px;margin-top:40px}
+  .faixa.meia{padding-bottom:60px}
+  .linha{padding:14px 12px 10px;border-radius:20px}
+  .linha svg{min-width:0}
+  .l-dia{font-size:19px}.l-limt{font-size:18px}
+  .pt circle:not(.alvo){r:9}.pt.prox circle:not(.alvo),.pt.sel circle:not(.alvo){r:12}
+  .l-linha{stroke-width:3}
   .cal-wrap{display:none}
   .calv{display:block}
+  .faixa.fundo{padding-top:200px}
+  .cal-wrap{margin:0 -16px;padding:0 16px 4px}
 
-  /* detalhe como painel que sobe da parte de baixo */
-  .det{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;max-height:78vh;overflow-y:auto;
-    background:var(--paper);border-top:4px solid var(--c);border-radius:14px 14px 0 0;
-    padding:18px 18px calc(20px + env(safe-area-inset-bottom));gap:14px;grid-template-columns:1fr;
-    box-shadow:0 -10px 30px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .22s ease-out;
-    visibility:hidden}
-  .det.open{transform:none;visibility:visible}
-  .det{overscroll-behavior:contain}.det .big{font-size:34px}
-  .det .dot:not([class*="d-"]){display:none}
-  .det dl{grid-template-columns:1fr 1fr;gap:10px 14px}
-  .fechar{display:block;position:sticky;top:0;z-index:2;justify-self:end;margin:-6px -4px -50px 0;width:36px;height:36px;border:0;border-radius:50%;
-    background:var(--panel);color:var(--ink);font-size:20px;line-height:1}
-  .veu{position:fixed;inset:0;z-index:25;background:rgba(3,4,94,.35)}
-  .veu.open{display:block}
-  details.more{margin-top:30px}
-  html.travado,html.travado body{overflow:hidden}
-  footer{margin-top:32px}
+  /* gaveta vira painel que sobe da parte de baixo */
+  .gaveta{top:auto;left:0;width:auto;max-height:84vh;border-radius:26px 26px 0 0;padding:28px 18px calc(22px + env(safe-area-inset-bottom));
+    box-shadow:0 -12px 34px rgba(7,31,39,.28);transform:translateY(105%)}
+  .gaveta::before{left:50%;right:auto;top:10px;bottom:auto;width:44px;height:5px;margin-left:-22px;border-radius:3px}
+  .gaveta .big{font-size:42px}
+  .gaveta dd .dot:not([class*="d-"]){display:none}
 }
-@media (prefers-reduced-motion:reduce){.det{transition:none}}
-@media (max-width:1000px) and (min-width:761px){.det{grid-template-columns:minmax(200px,260px) 1fr}.det .mapa{grid-column:1/-1;max-width:440px}}
-@media (max-width:760px){.det .mapa{max-width:380px}}
+body:has(#resultado[hidden]){background:var(--sup-2)}
 </style>
 </head>
 <body>
-<main>
-<header class="mast">
-  <div class="brand">
-    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Logo: sol sobre o mar"><circle cx="32" cy="32" r="30" fill="#03045e"/><path d="M24 30a8 8 0 0 1 16 0" fill="none" stroke="#fff" stroke-width="3"/><path d="M12 36c3.3 0 3.3-2.5 6.7-2.5s3.3 2.5 6.6 2.5 3.4-2.5 6.7-2.5 3.3 2.5 6.7 2.5 3.3-2.5 6.6-2.5 3.4 2.5 6.7 2.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
-    <h1>Tábua de Mergulho João Pessoa - PB</h1>
+<nav class="regua" aria-label="Seções da página">
+  <a href="#melhores"><b>0 m</b>Melhores</a>
+  <a href="#proximos"><b>4 m</b>Próximos</a>
+  <a href="#tabela-sec"><b>10 m</b>Tabela</a>
+</nav>
+
+<section class="faixa sup" id="melhores">
+  <div class="cx">
+    <header class="mast">
+      <div class="brand">
+        <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Logo: sol sobre o mar"><circle cx="32" cy="32" r="30" fill="#03045e"/><path d="M24 30a8 8 0 0 1 16 0" fill="none" stroke="#fff" stroke-width="3"/><path d="M12 36c3.3 0 3.3-2.5 6.7-2.5s3.3 2.5 6.6 2.5 3.4-2.5 6.7-2.5 3.3 2.5 6.7 2.5 3.3-2.5 6.6-2.5 3.4 2.5 6.7 2.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+        <h1>Tábua de Mergulho<small>Recife do Caribessa, no Bessa, João Pessoa (PB)</small></h1>
+      </div>
+      <p id="status" role="status"></p>
+    </header>
+    <div class="avisos" id="avisos"></div>
+    <div class="erro-box" id="erro" role="alert"></div>
+
+    <div class="topo">
+      <div>
+        <p class="carregando" id="carregando" role="status"><span class="giro" aria-hidden="true"></span>
+          Consultando vento, ondas e corrente para os próximos 15 dias…</p>
+        <div class="melhor" id="melhor"></div>
+      </div>
+      <figure class="corte" id="corte"></figure>
+    </div>
+
+    <div class="outros" id="outros" hidden>
+      <h2 id="outros-t">Outros dias bons</h2>
+      <ol class="lista-dias" id="lista"></ol>
+    </div>
   </div>
-  <p id="status" role="status"></p>
-</header>
-<div class="avisos" id="avisos"></div>
+  <svg class="onda" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 34C180 10 360 58 540 40S900 6 1080 30 1320 58 1440 36V80H0Z" fill="#d3eee9" opacity=".55"/>
+    <path d="M0 50C200 70 420 26 640 44S1040 76 1240 52 1380 34 1440 44V80H0Z" fill="#d3eee9"/>
+  </svg>
+</section>
 
 <div id="resultado" hidden>
-  <section class="hero" id="proxima"></section>
-
-  <section class="blk-s">
-    <div class="sec-h"><h2>Melhores dias</h2><p class="note" id="consulta"></p></div>
-    <div class="picks" id="tops"></div>
+  <section class="faixa meia" id="proximos">
+    <div class="cx">
+      <div class="sec-h"><h2>Próximos 15 dias</h2><div class="legend" id="legenda"></div>
+        <p class="note" id="periodo"></p></div>
+      <div id="linha"></div>
+      <div class="cal-wrap"><table class="cal" id="cal"></table></div>
+      <div class="calv" id="calv"></div>
+    </div>
   </section>
 
-  <section class="blk-s">
-    <div class="sec-h"><h2 id="titulo">Calendário</h2><div class="legend" id="legenda"></div></div>
-    <div class="cal-wrap"><table class="cal" id="cal"></table></div>
-    <div class="calv" id="calv"></div>
-    <div class="veu" id="veu"></div>
-    <div class="det" id="detalhe" role="dialog" aria-label="Detalhes da janela"></div>
-    <!-- Costa do Bessa (Intermares a Manaíra): linha da costa e recifes do OpenStreetMap (ODbL). -->
+  <section class="faixa fundo" id="tabela-sec">
+    <div class="cx">
+      <details class="more">
+        <summary><h2>Tabela completa</h2></summary>
+        <p class="note">Todas as baixa-mares, com cada critério. Passe o mouse numa célula para ver o limite; no veredicto, o motivo.
+          <button type="button" class="quiet" id="csv">Baixar CSV</button></p>
+        <div class="scroll"><table class="full" id="tabela"></table></div>
+      </details>
+      <footer>
+        Marés: tábua oficial DHN/Marinha do Brasil, Porto de Cabedelo. Vento, ondas e corrente:
+        <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), modelos ECMWF, Météo-France e NOAA/NCEP.
+        Lua: astronomy-engine. Triagem por critérios, não garantia de segurança ou visibilidade.
+      </footer>
+    </div>
+  </section>
+</div>
+
+<div class="veu" id="veu"></div>
+<aside class="gaveta" id="detalhe" role="dialog" aria-modal="true" aria-labelledby="g-titulo"></aside>
+<!-- Costa do Bessa (Intermares a Manaíra): linha da costa e recifes do OpenStreetMap (ODbL). -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="costa-base" viewBox="0 0 360 396">
 <rect width="360" height="396" class="m-mar" id="m-mar"/>
 <path class="m-terra" d="M435.6,967.4 435.8,957.4 437.6,943.7 439.7,932.0 440.1,929.8 441.4,922.5 446.4,907.9 453.7,885.3 458.0,870.3 458.0,863.6 452.8,853.7 440.6,832.8 435.7,819.3 434.2,813.4 432.6,807.3 428.7,801.2 421.4,794.8 416.1,792.8 408.6,792.4 399.3,791.3 394.2,790.9 392.4,791.0 387.8,790.5 386.7,790.2 383.2,789.8 380.5,789.1 376.1,788.0 370.4,786.1 368.7,786.6 367.3,787.1 364.6,787.7 363.2,787.7 349.3,786.4 345.8,785.2 341.6,786.2 338.8,787.9 336.6,788.4 333.4,788.4 330.0,787.5 321.3,783.9 309.2,776.8 302.2,771.8 294.3,763.7 285.6,756.0 281.5,751.4 272.5,741.6 266.8,735.2 253.3,716.2 242.9,699.3 232.8,676.5 226.9,661.3 221.3,642.3 217.4,627.8 214.9,615.8 213.8,603.9 213.8,578.1 214.0,576.6 214.5,573.9 214.7,571.8 217.6,555.6 220.9,541.3 222.9,536.5 225.8,528.8 227.3,525.0 228.9,515.8 229.0,512.1 227.8,507.9 227.4,506.0 225.3,503.6 222.8,501.6 218.6,498.7 215.3,493.9 211.4,491.7 210.6,491.3 208.1,488.9 206.2,487.2 202.7,484.8 191.5,475.8 180.8,466.5 169.6,454.9 155.9,438.3 147.9,425.7 142.1,412.9 136.3,393.9 134.4,388.8 133.0,384.5 127.5,364.6 127.2,356.7 128.0,345.4 128.2,339.4 128.5,333.7 129.4,326.7 138.3,287.3 142.3,280.2 146.5,269.5 151.2,258.5 154.2,253.7 156.0,248.9 158.2,238.6 158.2,232.6 157.8,227.6 159.3,218.1 159.7,211.7 159.4,201.4 155.9,193.1 152.6,189.5 148.7,186.6 135.8,178.2 127.9,173.2 123.9,171.8 120.9,169.2 105.7,154.7 99.6,148.6 97.4,146.4 95.8,144.3 92.1,139.4 88.1,134.1 84.0,128.8 82.6,126.5 77.5,118.7 70.4,106.1 66.2,98.7 64.6,93.7 59.1,77.0 58.4,74.7 56.9,65.5 55.6,56.9 54.9,49.2 54.8,40.7 54.4,18.8 56.3,5.0 59.4,-10.5 63.8,-26.7 69.6,-41.6 76.3,-56.3 82.6,-68.9 91.5,-83.2 100.7,-97.5 105.5,-103.8 106.5,-105.0 108.8,-107.9 115.1,-115.8 125.2,-126.6 138.1,-135.5 149.8,-143.7 154.6,-149.3 158.2,-154.2 160.9,-162.0 161.8,-171.6 159.2,-190.8 158.9,-199.4 -1235.5,-199.4 -1235.5,967.4Z"/>
@@ -296,22 +417,6 @@ footer{margin-top:48px;padding-top:14px;border-top:2px solid var(--ink);font-siz
 <text x="352" y="388" class="m-lugar" text-anchor="end">Cabo Branco ↓ 9 km</text>
 <g class="m-norte" transform="translate(338,24)"><path d="M0 -12 L5 4 L0 1 L-5 4Z"/><text y="16" text-anchor="middle">N</text></g>
 </symbol></svg>
-  </section>
-
-  <details class="more">
-    <summary><h2>Tabela completa</h2></summary>
-    <p class="note" style="margin-bottom:10px">Passe o mouse numa célula para ver o limite; no veredicto, o motivo.
-      <button type="button" class="quiet" id="csv">Baixar CSV</button></p>
-    <div class="scroll"><table class="full" id="tabela"></table></div>
-  </details>
-
-  <footer>
-    Marés: tábua oficial DHN/Marinha do Brasil, Porto de Cabedelo. Vento, ondas e corrente:
-    <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), modelos ECMWF, Météo-France e NOAA/NCEP.
-    Lua: astronomy-engine. Triagem por critérios, não garantia de segurança ou visibilidade.
-  </footer>
-</div>
-</main>
 
 <script type="application/json" id="mares">{"fonte": "DHN/Marinha do Brasil — Porto de Cabedelo", "referencia": "metros sobre o nível de redução da tábua DHN", "fuso": "America/Recife", "origem": {"2026": "https://www.aesa.pb.gov.br/assets/uploads/2026/02/23-PORTO-DE-CABEDELO-79-81.pdf"}, "anos": [2026], "baixamares": [["2026-01-01T08:27", 0.32], ["2026-01-01T21:04", 0.12], ["2026-01-02T09:19", 0.24], ["2026-01-02T21:57", 0.01], ["2026-01-03T10:10", 0.18], ["2026-01-03T22:46", -0.05], ["2026-01-04T10:59", 0.16], ["2026-01-04T23:32", -0.05], ["2026-01-05T11:42", 0.18], ["2026-01-06T00:16", 0.01], ["2026-01-06T12:23", 0.25], ["2026-01-07T00:59", 0.13], ["2026-01-07T13:04", 0.35], ["2026-01-08T01:40", 0.29], ["2026-01-08T13:47", 0.48], ["2026-01-09T02:23", 0.46], ["2026-01-09T14:32", 0.61], ["2026-01-10T03:10", 0.62], ["2026-01-10T15:32", 0.72], ["2026-01-11T04:06", 0.75], ["2026-01-11T16:40", 0.78], ["2026-01-12T05:16", 0.81], ["2026-01-12T17:51", 0.78], ["2026-01-13T06:25", 0.8], ["2026-01-13T19:04", 0.71], ["2026-01-14T07:25", 0.74], ["2026-01-14T19:59", 0.61], ["2026-01-15T08:12", 0.65], ["2026-01-15T20:46", 0.49], ["2026-01-16T08:55", 0.55], ["2026-01-16T21:21", 0.38], ["2026-01-17T09:31", 0.45], ["2026-01-17T22:01", 0.28], ["2026-01-18T10:06", 0.36], ["2026-01-18T22:32", 0.2], ["2026-01-19T10:42", 0.29], ["2026-01-19T23:06", 0.15], ["2026-01-20T11:14", 0.25], ["2026-01-20T23:40", 0.13], ["2026-01-21T11:49", 0.23], ["2026-01-22T00:12", 0.14], ["2026-01-22T12:23", 0.25], ["2026-01-23T00:51", 0.19], ["2026-01-23T13:02", 0.3], ["2026-01-24T01:29", 0.29], ["2026-01-24T13:49", 0.39], ["2026-01-25T02:16", 0.41], ["2026-01-25T14:46", 0.49], ["2026-01-26T03:14", 0.53], ["2026-01-26T15:59", 0.57], ["2026-01-27T04:31", 0.63], ["2026-01-27T17:21", 0.58], ["2026-01-28T05:59", 0.65], ["2026-01-28T18:51", 0.5], ["2026-01-29T07:17", 0.57], ["2026-01-29T20:02", 0.34], ["2026-01-30T08:21", 0.44], ["2026-01-30T21:01", 0.17], ["2026-01-31T09:12", 0.3], ["2026-01-31T21:49", 0.04], ["2026-02-01T10:01", 0.19], ["2026-02-01T22:31", -0.05], ["2026-02-02T10:44", 0.12], ["2026-02-02T23:12", -0.07], ["2026-02-03T11:19", 0.1], ["2026-02-03T23:51", -0.02], ["2026-02-04T11:59", 0.14], ["2026-02-05T00:25", 0.09], ["2026-02-05T12:32", 0.23], ["2026-02-06T00:59", 0.24], ["2026-02-06T13:06", 0.36], ["2026-02-07T01:31", 0.43], ["2026-02-07T13:44", 0.52], ["2026-02-08T02:06", 0.62], ["2026-02-08T14:25", 0.69], ["2026-02-09T02:53", 0.79], ["2026-02-09T15:32", 0.83], ["2026-02-10T04:01", 0.93], ["2026-02-10T17:01", 0.89], ["2026-02-11T05:42", 0.96], ["2026-02-11T18:38", 0.84], ["2026-02-12T07:02", 0.89], ["2026-02-12T19:44", 0.71], ["2026-02-13T07:59", 0.75], ["2026-02-13T20:29", 0.55], ["2026-02-14T08:40", 0.61], ["2026-02-14T21:06", 0.4], ["2026-02-15T09:14", 0.47], ["2026-02-15T21:42", 0.27], ["2026-02-16T09:51", 0.34], ["2026-02-16T22:12", 0.17], ["2026-02-17T10:23", 0.23], ["2026-02-17T22:46", 0.1], ["2026-02-18T10:57", 0.16], ["2026-02-18T23:17", 0.07], ["2026-02-19T11:29", 0.14], ["2026-02-19T23:53", 0.1], ["2026-02-20T12:04", 0.16], ["2026-02-21T00:25", 0.18], ["2026-02-21T12:44", 0.25], ["2026-02-22T01:02", 0.32], ["2026-02-22T13:25", 0.38], ["2026-02-23T01:49", 0.5], ["2026-02-23T14:19", 0.54], ["2026-02-24T02:46", 0.69], ["2026-02-24T15:40", 0.69], ["2026-02-25T04:10", 0.84], ["2026-02-25T17:19", 0.73], ["2026-02-26T05:57", 0.85], ["2026-02-26T18:57", 0.62], ["2026-02-27T07:19", 0.74], ["2026-02-27T20:02", 0.45], ["2026-02-28T08:16", 0.57], ["2026-02-28T20:53", 0.28], ["2026-03-01T09:02", 0.4], ["2026-03-01T21:32", 0.15], ["2026-03-02T09:44", 0.27], ["2026-03-02T22:08", 0.08], ["2026-03-03T10:19", 0.19], ["2026-03-03T22:46", 0.06], ["2026-03-04T10:55", 0.15], ["2026-03-04T23:17", 0.11], ["2026-03-05T11:25", 0.17], ["2026-03-05T23:49", 0.2], ["2026-03-06T11:59", 0.25], ["2026-03-07T00:16", 0.33], ["2026-03-07T12:29", 0.37], ["2026-03-08T00:46", 0.49], ["2026-03-08T13:01", 0.52], ["2026-03-09T01:14", 0.66], ["2026-03-09T13:36", 0.7], ["2026-03-10T01:53", 0.85], ["2026-03-10T14:29", 0.87], ["2026-03-11T02:51", 1.01], ["2026-03-11T16:04", 0.98], ["2026-03-12T04:47", 1.09], ["2026-03-12T17:53", 0.94], ["2026-03-13T06:19", 1.01], ["2026-03-13T19:08", 0.8], ["2026-03-14T07:23", 0.85], ["2026-03-14T19:57", 0.62], ["2026-03-15T08:06", 0.67], ["2026-03-15T20:34", 0.45], ["2026-03-16T08:46", 0.5], ["2026-03-16T21:08", 0.3], ["2026-03-17T09:19", 0.34], ["2026-03-17T21:44", 0.18], ["2026-03-18T09:59", 0.2], ["2026-03-18T22:17", 0.11], ["2026-03-19T10:34", 0.12], ["2026-03-19T22:55", 0.09], ["2026-03-20T11:08", 0.1], ["2026-03-20T23:29", 0.14], ["2026-03-21T11:49", 0.14], ["2026-03-22T00:06", 0.25], ["2026-03-22T12:29", 0.26], ["2026-03-23T00:47", 0.43], ["2026-03-23T13:16", 0.43], ["2026-03-24T01:34", 0.64], ["2026-03-24T14:17", 0.63], ["2026-03-25T02:38", 0.85], ["2026-03-25T15:51", 0.77], ["2026-03-26T04:21", 0.98], ["2026-03-26T17:32", 0.78], ["2026-03-27T06:02", 0.94], ["2026-03-27T18:57", 0.65], ["2026-03-28T07:16", 0.8], ["2026-03-28T19:53", 0.51], ["2026-03-29T08:06", 0.64], ["2026-03-29T20:38", 0.39], ["2026-03-30T08:49", 0.49], ["2026-03-30T21:12", 0.3], ["2026-03-31T09:25", 0.39], ["2026-03-31T21:47", 0.27], ["2026-04-01T09:59", 0.31], ["2026-04-01T22:16", 0.27], ["2026-04-02T10:29", 0.29], ["2026-04-02T22:47", 0.31], ["2026-04-03T11:01", 0.3], ["2026-04-03T23:14", 0.39], ["2026-04-04T11:29", 0.37], ["2026-04-04T23:44", 0.49], ["2026-04-05T12:01", 0.47], ["2026-04-06T00:08", 0.62], ["2026-04-06T12:29", 0.61], ["2026-04-07T00:38", 0.76], ["2026-04-07T13:04", 0.75], ["2026-04-08T01:12", 0.92], ["2026-04-08T13:51", 0.91], ["2026-04-09T02:04", 1.07], ["2026-04-09T15:17", 1.01], ["2026-04-10T03:46", 1.15], ["2026-04-10T16:57", 1.0], ["2026-04-11T05:25", 1.09], ["2026-04-11T18:14", 0.88], ["2026-04-12T06:31", 0.94], ["2026-04-12T19:06", 0.71], ["2026-04-13T07:21", 0.75], ["2026-04-13T19:51", 0.54], ["2026-04-14T08:04", 0.56], ["2026-04-14T20:29", 0.39], ["2026-04-15T08:47", 0.39], ["2026-04-15T21:06", 0.26], ["2026-04-16T09:25", 0.24], ["2026-04-16T21:47", 0.19], ["2026-04-17T10:06", 0.15], ["2026-04-17T22:25", 0.18], ["2026-04-18T10:51", 0.12], ["2026-04-18T23:06", 0.23], ["2026-04-19T11:34", 0.16], ["2026-04-19T23:51", 0.34], ["2026-04-20T12:21", 0.27], ["2026-04-21T00:36", 0.51], ["2026-04-21T13:14", 0.43], ["2026-04-22T01:29", 0.7], ["2026-04-22T14:23", 0.61], ["2026-04-23T02:40", 0.88], ["2026-04-23T15:49", 0.72], ["2026-04-24T04:14", 0.96], ["2026-04-24T17:14", 0.73], ["2026-04-25T05:38", 0.92], ["2026-04-25T18:29", 0.66], ["2026-04-26T06:47", 0.81], ["2026-04-26T19:23", 0.57], ["2026-04-27T07:42", 0.68], ["2026-04-27T20:06", 0.5], ["2026-04-28T08:21", 0.57], ["2026-04-28T20:46", 0.46], ["2026-04-29T09:01", 0.48], ["2026-04-29T21:16", 0.44], ["2026-04-30T09:34", 0.43], ["2026-04-30T21:49", 0.45], ["2026-05-01T10:06", 0.4], ["2026-05-01T22:17", 0.48], ["2026-05-02T10:40", 0.42], ["2026-05-02T22:51", 0.53], ["2026-05-03T11:10", 0.46], ["2026-05-03T23:19", 0.6], ["2026-05-04T11:44", 0.55], ["2026-05-04T23:51", 0.7], ["2026-05-05T12:16", 0.65], ["2026-05-06T00:21", 0.82], ["2026-05-06T12:55", 0.76], ["2026-05-07T01:02", 0.93], ["2026-05-07T13:40", 0.87], ["2026-05-08T01:55", 1.04], ["2026-05-08T14:47", 0.94], ["2026-05-09T03:08", 1.09], ["2026-05-09T16:04", 0.94], ["2026-05-10T04:34", 1.05], ["2026-05-10T17:14", 0.87], ["2026-05-11T05:36", 0.94], ["2026-05-11T18:12", 0.75], ["2026-05-12T06:32", 0.79], ["2026-05-12T19:02", 0.61], ["2026-05-13T07:23", 0.62], ["2026-05-13T19:51", 0.49], ["2026-05-14T08:12", 0.46], ["2026-05-14T20:36", 0.39], ["2026-05-15T09:01", 0.32], ["2026-05-15T21:17", 0.33], ["2026-05-16T09:51", 0.22], ["2026-05-16T22:04", 0.31], ["2026-05-17T10:36", 0.18], ["2026-05-17T22:53", 0.34], ["2026-05-18T11:25", 0.19], ["2026-05-18T23:42", 0.42], ["2026-05-19T12:17", 0.26], ["2026-05-20T00:29", 0.53], ["2026-05-20T13:12", 0.38], ["2026-05-21T01:25", 0.67], ["2026-05-21T14:16", 0.52], ["2026-05-22T02:27", 0.8], ["2026-05-22T15:25", 0.63], ["2026-05-23T03:44", 0.87], ["2026-05-23T16:36", 0.69], ["2026-05-24T04:57", 0.88], ["2026-05-24T17:44", 0.7], ["2026-05-25T06:01", 0.83], ["2026-05-25T18:42", 0.69], ["2026-05-26T07:01", 0.76], ["2026-05-26T19:27", 0.66], ["2026-05-27T07:49", 0.68], ["2026-05-27T20:08", 0.63], ["2026-05-28T08:29", 0.6], ["2026-05-28T20:46", 0.61], ["2026-05-29T09:08", 0.54], ["2026-05-29T21:17", 0.59], ["2026-05-30T09:47", 0.5], ["2026-05-30T21:55", 0.58], ["2026-05-31T10:19", 0.48], ["2026-05-31T22:29", 0.59], ["2026-06-01T10:57", 0.48], ["2026-06-01T23:04", 0.61], ["2026-06-02T11:32", 0.51], ["2026-06-02T23:40", 0.66], ["2026-06-03T12:08", 0.56], ["2026-06-04T00:14", 0.72], ["2026-06-04T12:47", 0.62], ["2026-06-05T00:55", 0.79], ["2026-06-05T13:27", 0.69], ["2026-06-06T01:40", 0.86], ["2026-06-06T14:17", 0.75], ["2026-06-07T02:32", 0.9], ["2026-06-07T15:16", 0.77], ["2026-06-08T03:40", 0.9], ["2026-06-08T16:16", 0.76], ["2026-06-09T04:46", 0.84], ["2026-06-09T17:19", 0.71], ["2026-06-10T05:46", 0.75], ["2026-06-10T18:17", 0.64], ["2026-06-11T06:49", 0.63], ["2026-06-11T19:16", 0.56], ["2026-06-12T07:51", 0.5], ["2026-06-12T20:12", 0.49], ["2026-06-13T08:47", 0.36], ["2026-06-13T21:04", 0.42], ["2026-06-14T09:42", 0.25], ["2026-06-14T21:57", 0.38], ["2026-06-15T10:32", 0.17], ["2026-06-15T22:47", 0.37], ["2026-06-16T11:23", 0.15], ["2026-06-16T23:36", 0.39], ["2026-06-17T12:14", 0.18], ["2026-06-18T00:25", 0.45], ["2026-06-18T13:04", 0.27], ["2026-06-19T01:14", 0.54], ["2026-06-19T13:57", 0.4], ["2026-06-20T02:06", 0.65], ["2026-06-20T14:53", 0.54], ["2026-06-21T03:04", 0.76], ["2026-06-21T15:51", 0.68], ["2026-06-22T04:08", 0.83], ["2026-06-22T16:53", 0.77], ["2026-06-23T05:10", 0.86], ["2026-06-23T17:53", 0.82], ["2026-06-24T06:16", 0.85], ["2026-06-24T18:47", 0.83], ["2026-06-25T07:17", 0.8], ["2026-06-25T19:36", 0.8], ["2026-06-26T08:06", 0.72], ["2026-06-26T20:17", 0.76], ["2026-06-27T08:53", 0.64], ["2026-06-27T20:59", 0.7], ["2026-06-28T09:31", 0.57], ["2026-06-28T21:36", 0.65], ["2026-06-29T10:06", 0.5], ["2026-06-29T22:14", 0.6], ["2026-06-30T10:44", 0.46], ["2026-06-30T22:51", 0.57], ["2026-07-01T11:16", 0.43], ["2026-07-01T23:23", 0.56], ["2026-07-02T11:53", 0.43], ["2026-07-02T23:59", 0.57], ["2026-07-03T12:25", 0.45], ["2026-07-04T00:34", 0.59], ["2026-07-04T13:01", 0.49], ["2026-07-05T01:12", 0.63], ["2026-07-05T13:40", 0.55], ["2026-07-06T01:57", 0.68], ["2026-07-06T14:27", 0.61], ["2026-07-07T02:49", 0.72], ["2026-07-07T15:23", 0.67], ["2026-07-08T03:57", 0.74], ["2026-07-08T16:29", 0.7], ["2026-07-09T05:06", 0.72], ["2026-07-09T17:42", 0.69], ["2026-07-10T06:21", 0.65], ["2026-07-10T18:51", 0.64], ["2026-07-11T07:36", 0.52], ["2026-07-11T19:59", 0.55], ["2026-07-12T08:40", 0.36], ["2026-07-12T20:57", 0.45], ["2026-07-13T09:36", 0.21], ["2026-07-13T21:49", 0.36], ["2026-07-14T10:25", 0.1], ["2026-07-14T22:40", 0.29], ["2026-07-15T11:14", 0.04], ["2026-07-15T23:25", 0.26], ["2026-07-16T12:01", 0.06], ["2026-07-17T00:08", 0.29], ["2026-07-17T12:44", 0.15], ["2026-07-18T00:53", 0.37], ["2026-07-18T13:25", 0.3], ["2026-07-19T01:36", 0.5], ["2026-07-19T14:10", 0.48], ["2026-07-20T02:21", 0.64], ["2026-07-20T14:59", 0.67], ["2026-07-21T03:17", 0.78], ["2026-07-21T15:55", 0.83], ["2026-07-22T04:21", 0.88], ["2026-07-22T17:02", 0.93], ["2026-07-23T05:36", 0.92], ["2026-07-23T18:12", 0.95], ["2026-07-24T06:57", 0.88], ["2026-07-24T19:16", 0.91], ["2026-07-25T07:59", 0.78], ["2026-07-25T20:06", 0.83], ["2026-07-26T08:44", 0.67], ["2026-07-26T20:49", 0.74], ["2026-07-27T09:21", 0.56], ["2026-07-27T21:23", 0.64], ["2026-07-28T09:57", 0.47], ["2026-07-28T22:01", 0.56], ["2026-07-29T10:27", 0.39], ["2026-07-29T22:34", 0.49], ["2026-07-30T11:01", 0.34], ["2026-07-30T23:06", 0.44], ["2026-07-31T11:31", 0.32], ["2026-07-31T23:38", 0.43], ["2026-08-01T12:01", 0.34], ["2026-08-02T00:08", 0.44], ["2026-08-02T12:31", 0.38], ["2026-08-03T00:46", 0.48], ["2026-08-03T13:06", 0.46], ["2026-08-04T01:23", 0.55], ["2026-08-04T13:49", 0.56], ["2026-08-05T02:12", 0.64], ["2026-08-05T14:42", 0.68], ["2026-08-06T03:19", 0.73], ["2026-08-06T15:49", 0.79], ["2026-08-07T04:44", 0.77], ["2026-08-07T17:17", 0.82], ["2026-08-08T06:14", 0.71], ["2026-08-08T18:42", 0.76], ["2026-08-09T07:32", 0.56], ["2026-08-09T19:53", 0.62], ["2026-08-10T08:34", 0.37], ["2026-08-10T20:47", 0.47], ["2026-08-11T09:23", 0.2], ["2026-08-11T21:36", 0.33], ["2026-08-12T10:10", 0.07], ["2026-08-12T22:21", 0.23], ["2026-08-13T10:53", 0.02], ["2026-08-13T23:02", 0.18], ["2026-08-14T11:32", 0.05], ["2026-08-14T23:44", 0.2], ["2026-08-15T12:10", 0.14], ["2026-08-16T00:19", 0.28], ["2026-08-16T12:47", 0.29], ["2026-08-17T00:59", 0.41], ["2026-08-17T13:21", 0.49], ["2026-08-18T01:36", 0.57], ["2026-08-18T14:01", 0.69], ["2026-08-19T02:21", 0.75], ["2026-08-19T14:49", 0.88], ["2026-08-20T03:27", 0.9], ["2026-08-20T16:01", 1.02], ["2026-08-21T04:55", 0.98], ["2026-08-21T17:36", 1.05], ["2026-08-22T06:32", 0.93], ["2026-08-22T18:53", 0.97], ["2026-08-23T07:38", 0.8], ["2026-08-23T19:47", 0.84], ["2026-08-24T08:21", 0.66], ["2026-08-24T20:27", 0.71], ["2026-08-25T08:59", 0.52], ["2026-08-25T21:04", 0.58], ["2026-08-26T09:31", 0.4], ["2026-08-26T21:38", 0.46], ["2026-08-27T10:02", 0.31], ["2026-08-27T22:10", 0.37], ["2026-08-28T10:32", 0.25], ["2026-08-28T22:44", 0.31], ["2026-08-29T11:04", 0.23], ["2026-08-29T23:14", 0.29], ["2026-08-30T11:36", 0.26], ["2026-08-30T23:49", 0.32], ["2026-08-31T12:06", 0.33], ["2026-09-01T00:23", 0.39], ["2026-09-01T12:42", 0.45], ["2026-09-02T01:04", 0.5], ["2026-09-02T13:21", 0.61], ["2026-09-03T01:57", 0.64], ["2026-09-03T14:16", 0.78], ["2026-09-04T03:10", 0.78], ["2026-09-04T15:38", 0.92], ["2026-09-05T04:49", 0.82], ["2026-09-05T17:25", 0.93], ["2026-09-06T06:25", 0.72], ["2026-09-06T18:49", 0.81], ["2026-09-07T07:36", 0.54], ["2026-09-07T19:51", 0.63], ["2026-09-08T08:27", 0.36], ["2026-09-08T20:38", 0.47], ["2026-09-09T09:10", 0.21], ["2026-09-09T21:21", 0.33], ["2026-09-10T09:51", 0.13], ["2026-09-10T22:02", 0.23], ["2026-09-11T10:27", 0.11], ["2026-09-11T22:40", 0.19], ["2026-09-12T11:02", 0.15], ["2026-09-12T23:12", 0.21], ["2026-09-13T11:36", 0.24], ["2026-09-13T23:47", 0.29], ["2026-09-14T12:06", 0.38], ["2026-09-15T00:19", 0.42], ["2026-09-15T12:36", 0.55], ["2026-09-16T00:55", 0.58], ["2026-09-16T13:06", 0.74], ["2026-09-17T01:32", 0.75], ["2026-09-17T13:47", 0.92], ["2026-09-18T02:27", 0.92], ["2026-09-18T14:51", 1.08], ["2026-09-19T04:04", 1.02], ["2026-09-19T16:55", 1.12], ["2026-09-20T05:51", 0.98], ["2026-09-20T18:14", 1.03], ["2026-09-21T07:01", 0.84], ["2026-09-21T19:12", 0.87], ["2026-09-22T07:46", 0.67], ["2026-09-22T19:53", 0.71], ["2026-09-23T08:21", 0.52], ["2026-09-23T20:27", 0.55], ["2026-09-24T08:55", 0.38], ["2026-09-24T21:02", 0.4], ["2026-09-25T09:25", 0.27], ["2026-09-25T21:38", 0.29], ["2026-09-26T10:01", 0.2], ["2026-09-26T22:12", 0.21], ["2026-09-27T10:32", 0.18], ["2026-09-27T22:51", 0.18], ["2026-09-28T11:06", 0.21], ["2026-09-28T23:25", 0.21], ["2026-09-29T11:44", 0.3], ["2026-09-30T00:06", 0.29], ["2026-09-30T12:21", 0.44], ["2026-10-01T00:55", 0.43], ["2026-10-01T13:08", 0.62], ["2026-10-02T01:51", 0.6], ["2026-10-02T14:10", 0.81], ["2026-10-03T03:17", 0.73], ["2026-10-03T15:47", 0.93], ["2026-10-04T04:55", 0.74], ["2026-10-04T17:27", 0.88], ["2026-10-05T06:21", 0.63], ["2026-10-05T18:42", 0.74], ["2026-10-06T07:21", 0.47], ["2026-10-06T19:38", 0.57], ["2026-10-07T08:10", 0.34], ["2026-10-07T20:21", 0.43], ["2026-10-08T08:51", 0.24], ["2026-10-08T21:02", 0.31], ["2026-10-09T09:25", 0.2], ["2026-10-09T21:40", 0.25], ["2026-10-10T10:01", 0.21], ["2026-10-10T22:14", 0.23], ["2026-10-11T10:32", 0.26], ["2026-10-11T22:49", 0.25], ["2026-10-12T11:04", 0.34], ["2026-10-12T23:19", 0.33], ["2026-10-13T11:34", 0.46], ["2026-10-13T23:53", 0.44], ["2026-10-14T12:02", 0.6], ["2026-10-15T00:25", 0.58], ["2026-10-15T12:32", 0.75], ["2026-10-16T01:02", 0.73], ["2026-10-16T13:08", 0.91], ["2026-10-17T01:53", 0.88], ["2026-10-17T14:04", 1.05], ["2026-10-18T03:21", 0.98], ["2026-10-18T15:57", 1.11], ["2026-10-19T04:55", 0.96], ["2026-10-19T17:23", 1.03], ["2026-10-20T06:08", 0.85], ["2026-10-20T18:21", 0.89], ["2026-10-21T06:57", 0.7], ["2026-10-21T19:08", 0.72], ["2026-10-22T07:36", 0.55], ["2026-10-22T19:49", 0.55], ["2026-10-23T08:12", 0.41], ["2026-10-23T20:25", 0.4], ["2026-10-24T08:49", 0.3], ["2026-10-24T21:04", 0.26], ["2026-10-25T09:23", 0.22], ["2026-10-25T21:46", 0.17], ["2026-10-26T10:02", 0.19], ["2026-10-26T22:25", 0.12], ["2026-10-27T10:44", 0.21], ["2026-10-27T23:08", 0.13], ["2026-10-28T11:23", 0.29], ["2026-10-28T23:57", 0.21], ["2026-10-29T12:08", 0.41], ["2026-10-30T00:47", 0.33], ["2026-10-30T13:01", 0.57], ["2026-10-31T01:49", 0.47], ["2026-10-31T14:04", 0.72], ["2026-11-01T03:08", 0.58], ["2026-11-01T15:32", 0.81], ["2026-11-02T04:31", 0.61], ["2026-11-02T17:01", 0.78], ["2026-11-03T05:49", 0.56], ["2026-11-03T18:10", 0.68], ["2026-11-04T06:51", 0.47], ["2026-11-04T19:06", 0.55], ["2026-11-05T07:40", 0.39], ["2026-11-05T19:55", 0.43], ["2026-11-06T08:19", 0.34], ["2026-11-06T20:36", 0.34], ["2026-11-07T08:59", 0.31], ["2026-11-07T21:12", 0.29], ["2026-11-08T09:31", 0.32], ["2026-11-08T21:51", 0.26], ["2026-11-09T10:04", 0.34], ["2026-11-09T22:23", 0.27], ["2026-11-10T10:36", 0.39], ["2026-11-10T23:01", 0.31], ["2026-11-11T11:08", 0.46], ["2026-11-11T23:34", 0.39], ["2026-11-12T11:42", 0.55], ["2026-11-13T00:08", 0.49], ["2026-11-13T12:14", 0.66], ["2026-11-14T00:49", 0.6], ["2026-11-14T12:55", 0.77], ["2026-11-15T01:32", 0.71], ["2026-11-15T13:44", 0.88], ["2026-11-16T02:32", 0.79], ["2026-11-16T14:53", 0.95], ["2026-11-17T03:47", 0.82], ["2026-11-17T16:17", 0.92], ["2026-11-18T04:55", 0.77], ["2026-11-18T17:19", 0.83], ["2026-11-19T05:55", 0.68], ["2026-11-19T18:14", 0.69], ["2026-11-20T06:46", 0.56], ["2026-11-20T19:04", 0.54], ["2026-11-21T07:31", 0.44], ["2026-11-21T19:53", 0.39], ["2026-11-22T08:14", 0.34], ["2026-11-22T20:40", 0.25], ["2026-11-23T09:01", 0.26], ["2026-11-23T21:25", 0.14], ["2026-11-24T09:44", 0.21], ["2026-11-24T22:12", 0.07], ["2026-11-25T10:27", 0.21], ["2026-11-25T23:02", 0.05], ["2026-11-26T11:14", 0.25], ["2026-11-26T23:53", 0.09], ["2026-11-27T12:02", 0.32], ["2026-11-28T00:46", 0.17], ["2026-11-28T12:55", 0.44], ["2026-11-29T01:42", 0.29], ["2026-11-29T13:55", 0.56], ["2026-11-30T02:47", 0.42], ["2026-11-30T15:02", 0.65], ["2026-12-01T03:55", 0.51], ["2026-12-01T16:17", 0.68], ["2026-12-02T05:04", 0.55], ["2026-12-02T17:25", 0.66], ["2026-12-03T06:08", 0.55], ["2026-12-03T18:31", 0.6], ["2026-12-04T07:04", 0.53], ["2026-12-04T19:25", 0.52], ["2026-12-05T07:51", 0.5], ["2026-12-05T20:10", 0.44], ["2026-12-06T08:29", 0.47], ["2026-12-06T20:51", 0.38], ["2026-12-07T09:04", 0.44], ["2026-12-07T21:29", 0.33], ["2026-12-08T09:40", 0.42], ["2026-12-08T22:04", 0.29], ["2026-12-09T10:14", 0.4], ["2026-12-09T22:42", 0.29], ["2026-12-10T10:51", 0.41], ["2026-12-10T23:16", 0.3], ["2026-12-11T11:23", 0.43], ["2026-12-11T23:53", 0.34], ["2026-12-12T11:59", 0.48], ["2026-12-13T00:27", 0.39], ["2026-12-13T12:34", 0.55], ["2026-12-14T01:04", 0.46], ["2026-12-14T13:14", 0.62], ["2026-12-15T01:47", 0.54], ["2026-12-15T14:02", 0.68], ["2026-12-16T02:38", 0.6], ["2026-12-16T15:01", 0.72], ["2026-12-17T03:38", 0.63], ["2026-12-17T16:10", 0.7], ["2026-12-18T04:42", 0.62], ["2026-12-18T17:14", 0.63], ["2026-12-19T05:47", 0.56], ["2026-12-19T18:19", 0.52], ["2026-12-20T06:49", 0.48], ["2026-12-20T19:21", 0.39], ["2026-12-21T07:49", 0.39], ["2026-12-21T20:19", 0.24], ["2026-12-22T08:42", 0.29], ["2026-12-22T21:14", 0.1], ["2026-12-23T09:31", 0.2], ["2026-12-23T22:06", -0.02], ["2026-12-24T10:21", 0.14], ["2026-12-24T22:57", -0.08], ["2026-12-25T11:10", 0.12], ["2026-12-25T23:47", -0.08], ["2026-12-26T11:59", 0.15], ["2026-12-27T00:36", -0.02], ["2026-12-27T12:46", 0.23], ["2026-12-28T01:23", 0.1], ["2026-12-28T13:34", 0.34], ["2026-12-29T02:14", 0.27], ["2026-12-29T14:27", 0.47], ["2026-12-30T03:10", 0.44], ["2026-12-30T15:32", 0.59], ["2026-12-31T04:12", 0.58], ["2026-12-31T16:40", 0.66]]}</script>
 <script>
@@ -662,8 +767,11 @@ function readConfig() {
 
 async function run() {
   const status = document.getElementById('status');
+  const carregando = document.getElementById('carregando'), erroBox = document.getElementById('erro');
+  const primeira = document.getElementById('resultado').hidden;
   const avisos = [];
-  status.className = ''; status.textContent = 'Consultando a previsão…';
+  status.className = ''; status.textContent = primeira ? '' : 'Atualizando a previsão…';
+  carregando.hidden = !primeira; erroBox.innerHTML = '';
   try {
     const cfg = readConfig();
     cfg.margem = cfg.margem / 100;
@@ -711,16 +819,22 @@ async function run() {
       [row.confianca, row.obs_confianca] = confidence(ms, today, v.colors, [
         ['vento', spread(raw.vento, w.key, 'wind_speed_10m'), 5, ' km/h'],
         ['ondas', spread(raw.ondas, w.key, 'wave_height'), .25, ' m']]);
-      row._day = day; row._sol = [hm(sol.nascer), hm(sol.por)];
+      row._day = day; row._ms = ms; row._sol = [hm(sol.nascer), hm(sol.por)];
       return row;
     });
     lastRows = rows;
     render(rows, cfg, start, end, {consulta: new Date(now).toISOString(), periodo: {inicio: start, fim: end},
       configuracao: cfg, erros: errors, fontes: metas});
-    status.textContent = '';
+    const q = localISO(now);
+    status.innerHTML = `<span>Previsão de ${q.slice(8, 10)}/${q.slice(5, 7)} às ${q.slice(11, 16)}</span>` +
+      '<button type="button" class="quiet" data-atualizar>Atualizar</button>';
   } catch (e) {
-    status.className = 'erro'; status.textContent = e.message;
+    if (primeira) erroBox.innerHTML = `<p>Não foi possível montar a previsão: ${esc(e.message)}</p>` +
+      '<button type="button" class="btn" data-atualizar>Tentar de novo</button>';
+    else { status.className = 'erro'; status.innerHTML = `<span>Falha ao atualizar: ${esc(e.message)}</span>` +
+      '<button type="button" class="quiet" data-atualizar>Tentar de novo</button>'; }
   } finally {
+    carregando.hidden = true;
     document.getElementById('avisos').innerHTML = avisos.map(a => `<div>${esc(a)}</div>`).join('');
   }
 }
@@ -744,49 +858,153 @@ const dayLabel = ymd => `${weekday(ymd)}, ${+ymd.slice(8, 10)} ${MES[+ymd.slice(
 const periodName = r => (r.periodo === 'dia' ? 'de dia' : 'à noite');
 let rowsShown = [], lastCfg = null;
 
-function render(rows, cfg, start, end, meta) {
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const diaExtenso = ymd => `${+ymd.slice(8, 10)} de ${MESES[+ymd.slice(5, 7) - 1]}`;
+// Janela de mergulho: da hora anterior à seguinte à baixa-mar (o mesmo intervalo de worstInWindow).
+const janela = r => `das ${hm(r._ms - 3600e3)} às ${hm(r._ms + 3600e3)}`;
+const janelaCurta = r => `${hm(r._ms - 3600e3)}–${hm(r._ms + 3600e3)}`;
+const eixosTxt = r => `mar ${NOME_V[r.mar].toLowerCase()}, visibilidade ${NOME_VIS[r.visibilidade].toLowerCase()}`;
+const frase = t => `${t.charAt(0).toUpperCase()}${t.slice(1)}.`;
+// Ordem de preferência: veredicto, depois nota, depois a mais cedo.
+const ranking = (x, y) => ORDEM[x.veredicto] - ORDEM[y.veredicto] || y.nota - x.nota || x._ms - y._ms;
+
+function render(rows, cfg, start, end) {
   rowsShown = rows; lastCfg = cfg;
   document.getElementById('resultado').hidden = false;
-  document.getElementById('consulta').textContent =
-    `Previsão consultada em ${localISO(Date.parse(meta.consulta)).slice(8, 10)}/${localISO(Date.parse(meta.consulta)).slice(5, 7)} às ` +
-    `${localISO(Date.parse(meta.consulta)).slice(11, 16)}`;
-  document.getElementById('titulo').textContent = `${ddmm(start)} a ${ddmm(end)}`;
-  const eixos = r => `<span class="mv"><span class="vtxt v-${CSS_V[r.mar]}"><small>Mar</small> ${esc(NOME_V[r.mar])}</span>
-    <span class="vtxt v-${CSS_VIS[r.visibilidade]}"><small>Visib.</small> ${esc(NOME_VIS[r.visibilidade])}</span></span>`;
+  document.getElementById('periodo').textContent =
+    `De ${diaExtenso(start)} a ${diaExtenso(end)}. Cada ponto e cada quadro é uma baixa-mar; toque para ver as condições.`;
+  const days = groupByDay(rows);
+  lastDays = days;
+  const melhor = renderMelhores(rows, days, cfg);
+  renderProximos(rows, days, cfg, melhor);
+  renderTabela(days, cfg);
+  const first = melhor || [...rows].sort(ranking)[0];
+  if (first) select(rows.indexOf(first), cfg, false);   // prepara a gaveta sem abrir
+}
 
-  // Destaques: os melhores dias (até seis), em ordem cronológica; dentro de cada dia, as janelas que valem a pena.
-  const bestDays = groupByDay(rows)
-    .map(g => ({...g, boas: g.slots.filter(r => ORDEM[r.veredicto] <= ORDEM.REGULAR)}))
+// Superfície: a melhor janela em destaque, com o corte do recife, e as outras boas em lista.
+function renderMelhores(rows, days, cfg) {
+  const dias = days.map(g => ({...g, boas: g.slots.filter(r => ORDEM[r.veredicto] <= ORDEM.REGULAR)}))
     .filter(g => g.boas.length)
-    .map(g => ({...g, top: [...g.boas].sort((x, y) => ORDEM[x.veredicto] - ORDEM[y.veredicto] || y.nota - x.nota)[0]}))
-    .sort((x, y) => ORDEM[x.top.veredicto] - ORDEM[y.top.veredicto] || y.top.nota - x.top.nota)
-    .slice(0, 6)
-    .sort((x, y) => (x.day < y.day ? -1 : 1));
-  document.getElementById('tops').innerHTML = bestDays.length ? bestDays.map(g => `
-    <article class="daycard v-${CSS_V[g.top.veredicto]}">
-      <header><small>${esc(DIA_LONGO(g.day))}</small><b>${esc(diaMes(g.day))}</b></header>
-      ${g.boas.map(r => `<button class="win" data-i="${rows.indexOf(r)}">
-        <span class="hr">${iconOf(r)} ${esc(r.baixa_mar)}</span>
-        ${eixos(r)}
-        <span class="mm">${num(r.mare_m)} m</span></button>`).join('')}
-    </article>`).join('') : '<p class="empty">Nenhuma janela razoável no período.</p>';
+    .map(g => ({...g, top: [...g.boas].sort(ranking)[0]}))
+    .sort((x, y) => ranking(x.top, y.top))
+    .slice(0, 6);
+  const box = document.getElementById('melhor'), outros = document.getElementById('outros');
+  const corte = document.getElementById('corte');
+  if (!dias.length) {
+    box.className = 'melhor';
+    box.innerHTML = `<p class="rot">Nos próximos ${cfg.dias} dias</p>
+      <h2 class="manchete">Nenhuma janela razoável para mergulhar</h2>
+      <p class="why">Em todas as baixa-mares do período a maré fica alta, o mar mexido ou a água turva.</p>
+      <a class="acao" href="#proximos">Ver o calendário</a>`;
+    corte.className = 'corte'; corte.innerHTML = corteRecife(null, cfg, 'Nenhuma baixa-mar do período passa nos critérios de mergulho.');
+    outros.hidden = true;
+    return null;
+  }
 
+  const m = dias[0].top, bom = ORDEM[m.veredicto] <= ORDEM.BOM;
+  const c = k => cellStyle(k, m, cfg)[0];
+  const stat = (label, value, color, extra) =>
+    `<div><dt><span class="dot ${color ? 'd-' + color : ''}"></span>${label}</dt><dd>${value}${extra ? `<small>${extra}</small>` : ''}</dd></div>`;
+  box.className = `melhor v-${CSS_V[m.veredicto]}`;
+  box.innerHTML = `<p class="rot">${bom ? 'Melhor dia para mergulhar' : `Nenhum dia bom nos próximos ${cfg.dias} dias. A melhor janela:`}</p>
+    <h2 class="manchete"><small>${esc(DIA_LONGO(m._day))}</small>${esc(diaExtenso(m._day))}</h2>
+    <p class="janela">${iconOf(m)} Mergulho ${esc(janela(m))}<span>Baixa-mar às ${esc(m.baixa_mar)}, ${periodName(m)}</span></p>
+    <p class="ver"><span class="pill">${esc(NOME_V[m.veredicto])}</span>
+      <span>${esc(frase(eixosTxt(m)).slice(0, -1))}; confiança ${esc(m.confianca.toLowerCase())}</span></p>
+    <dl class="numeros">
+      ${stat('Maré', `${num(m.mare_m)} m`, c('mare_m'))}
+      ${stat('Ondas', `${num(m.onda_m, 1)} m`, c('onda_m'), m.onda_de ? `${seta(m._graus.ondas)} de ${esc(m.onda_de)}` : '')}
+      ${stat('Vento', fin(m.vento_kmh) ? `${Math.round(m.vento_kmh)} km/h` : '—', c('vento_kmh'), m.vento_de ? `${seta(m._graus.vento)} de ${esc(m.vento_de)}` : '')}
+      ${stat('Corrente', fin(m.corrente_kmh) ? `${num(m.corrente_kmh, 1)} km/h` : '—', c('corrente_kmh'),
+        m.corrente_kmh === 0 ? 'parada' : m.corrente_de ? `${seta(m._graus.corrente)} de ${esc(m.corrente_de)}` : 'sem previsão')}
+      ${m.periodo !== 'dia' ? stat('Lua', `${Math.round(m.iluminacao_pct)}%`, '', esc(m.lua.toLowerCase())) : ''}
+    </dl>
+    <p class="why">${esc(frase(m.motivo))}</p>
+    <button type="button" class="acao" data-i="${rows.indexOf(m)}">Ver condições e mapa</button>`;
+  corte.className = `corte${m.periodo !== 'dia' ? ' noite' : ''}`;
+  corte.innerHTML = corteRecife(m, cfg);
+
+  // Outras janelas que valem a pena, em ordem cronológica; o dia aparece só na primeira de cada data.
+  const resto = dias.flatMap(g => g.boas).filter(r => r !== m).sort((x, y) => x._ms - y._ms);
+  outros.hidden = !resto.length;
+  document.getElementById('outros-t').textContent =
+    resto.some(r => ORDEM[r.veredicto] <= ORDEM.BOM) ? 'Outros dias bons' : 'Outras janelas razoáveis';
+  let anterior = null;
+  document.getElementById('lista').innerHTML = resto.map(r => {
+    const novo = r._day !== anterior; anterior = r._day;
+    return `<li${novo ? ' class="novo-dia"' : ''}><button type="button" class="ld" data-i="${rows.indexOf(r)}"
+        aria-label="${esc(`${dayLabel(r._day)}, mergulho ${janela(r)}, ${periodName(r)}: ${NOME_V[r.veredicto]}, ${eixosTxt(r)}`)}">
+      <span class="ld-data">${novo ? `${esc(weekday(r._day))}<b>${esc(diaMes(r._day))}</b>` : ''}</span>
+      <span class="ld-hora">${iconOf(r)} ${esc(janelaCurta(r))}</span>
+      <span class="vtxt v-${CSS_V[r.veredicto]}">${esc(NOME_V[r.veredicto])}</span>
+      <span class="ld-eixos">${esc(eixosTxt(r))}</span>
+      <span class="ld-mare">maré ${num(r.mare_m)} m</span></button></li>`;
+  }).join('');
+  return m;
+}
+
+// Corte do recife: ilustração com o nível da água da baixa-mar sobre o recife e o limite de maré.
+// A escala vertical é a da maré (−0,2 m a 1,4 m); o recife é estilizado.
+function corteRecife(r, cfg, aviso = 'Calculando o nível da água na melhor baixa-mar…') {
+  const W = 480, H = 300, y = h => 46 + (1.4 - h) / 1.6 * 200;
+  const h = r ? Math.max(-0.2, Math.min(1.4, r.mare_m)) : 0.9;
+  const yw = +y(h).toFixed(1), yl = +y(cfg.mare_max).toFixed(1);
+  let sup = `M0 ${yw}`;
+  for (let k = 0; k < 8; k++) sup += ' q15 -5 30 0 q15 5 30 0';
+  const noite = r && r.periodo !== 'dia';
+  const astro = noite
+    ? '<g transform="translate(384 22) scale(2.6)"><path class="c-lua" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></g>' +
+      '<g class="c-estrela"><circle cx="70" cy="36" r="1.4"/><circle cx="150" cy="22" r="1"/><circle cx="236" cy="48" r="1.3"/><circle cx="300" cy="24" r="1"/><circle cx="118" cy="70" r=".9"/></g>'
+    : '<circle class="c-brilho" cx="410" cy="50" r="34"/><circle class="c-sol" cx="410" cy="50" r="19"/>';
+  const peixes = yw < 165 ? `<g class="c-peixe"><path transform="translate(96 ${yw + 34})" d="M0 0c6-5 14-5 18 0-4 5-12 5-18 0zM18 0l7-5v10z"/>
+      <path transform="translate(128 ${yw + 52}) scale(.8)" d="M0 0c6-5 14-5 18 0-4 5-12 5-18 0zM18 0l7-5v10z"/></g>` : '';
+  const legenda = r
+    ? `Na baixa-mar das ${esc(r.baixa_mar)} a maré fica em ${num(r.mare_m)} m${r.mare_m < cfg.mare_max ? `, abaixo do limite de ${num(cfg.mare_max, 1)} m` : `, acima do limite de ${num(cfg.mare_max, 1)} m`}. Ilustração do recife fora de escala.`
+    : aviso;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(legenda)}">
+      <defs><linearGradient id="c-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8cf" stop-opacity=".6"/>
+        <stop offset="1" stop-color="#1f8f89" stop-opacity=".82"/></linearGradient>
+        <linearGradient id="c-ceu" x1="0" y1="0" x2="0" y2="1">${noite
+          ? '<stop offset="0" stop-color="#0e3344"/><stop offset="1" stop-color="#2f6473"/>'
+          : '<stop offset="0" stop-color="#f7fcfb"/><stop offset="1" stop-color="#dcf0ec"/>'}</linearGradient>
+        <clipPath id="c-clip"><rect width="${W}" height="${H}" rx="28"/></clipPath></defs>
+      <g clip-path="url(#c-clip)">
+        <rect width="${W}" height="${H}" fill="url(#c-ceu)"/>
+        ${r ? astro : ''}
+        <path class="c-areia" d="M0 262C80 254 160 270 240 263S400 256 480 264V300H0Z"/>
+        <path class="c-recife" d="M86 270C106 252 118 232 136 222S156 200 172 198 192 206 206 200 224 186 240 188 258 200 272 196 292 184 310 188 330 206 348 210 372 238 386 250 404 266 414 270Z"/>
+        <path class="c-rocha" d="M120 262c10-18 22-30 40-36s26 0 40-6 28-14 44-10 24 12 40 8 30-10 44 0 22 26 30 44z" opacity=".55"/>
+        <path class="c-alga" d="M168 200c-5-10 5-16 0-26M176 199c4-8-3-13 2-20M300 190c-5-9 4-15-1-24M352 212c4-10-4-15 1-25M142 222c-4-8 4-12 0-20M262 196c3-8-3-12 1-19"/>
+        <circle class="c-coral" cx="226" cy="191" r="4.5"/><circle class="c-coral" cx="233" cy="188" r="3"/><circle class="c-coral am" cx="322" cy="195" r="4"/>
+        <circle class="c-coral rs" cx="196" cy="204" r="3.4"/><circle class="c-coral am" cx="280" cy="194" r="2.8"/><circle class="c-coral rs" cx="372" cy="232" r="3.6"/>
+        <g class="agua"><path class="c-agua" d="${sup} V${H + 80} H0Z"/><path class="c-sup" d="${sup}"/></g>
+        ${peixes}
+        <line class="c-lim" x1="0" x2="${W}" y1="${yl}" y2="${yl}"/>
+        <text class="c-limt" x="16" y="${yl - 7}">limite ${num(cfg.mare_max, 1)} m</text>
+        ${r ? `<text class="c-nivel" x="${W - 18}" y="${yw + 30}" text-anchor="end">${num(r.mare_m)} m</text>` : ''}
+      </g></svg>
+    <figcaption>${esc(legenda)}</figcaption>`;
+}
+
+// Meia-água: a linha d'água e o calendário dos próximos dias.
+function renderProximos(rows, days, cfg, melhor) {
+  const hoje = localDay(Date.now());
+  document.getElementById('linha').innerHTML = linhaDagua(rows, cfg, melhor);
   document.getElementById('legenda').innerHTML = Object.keys(NOME_V).filter(v => v !== 'INDEFINIDO')
     .map(v => `<span class="v-${CSS_V[v]}"><i></i>${NOME_V[v]}</span>`).join('');
 
   // Calendário: colunas por data, linhas dia e noite.
-  const days = groupByDay(rows);
-  lastDays = days;
   const head = '<th></th>' + days.map(g => {
     const wd = new Date(g.day + 'T12:00:00Z').getUTCDay();
-    return `<th class="${wd === 0 || wd === 6 ? 'wkend' : ''}">${esc(weekday(g.day))}<b>${+g.day.slice(8, 10)}</b>${MES[+g.day.slice(5, 7) - 1]}</th>`;
+    return `<th class="${wd === 0 || wd === 6 ? 'wkend' : ''}${g.day === hoje ? ' hoje' : ''}">${esc(weekday(g.day))}<b>${+g.day.slice(8, 10)}</b>${MES[+g.day.slice(5, 7) - 1]}</th>`;
   }).join('');
   const line = (label, icon, pick) => `<tr><th scope="row">${icon} ${label}</th>` + days.map(g => {
     const ss = g.slots.filter(pick);
     if (!ss.length) return '<td><span class="none">—</span></td>';
     return '<td><div class="stack">' + ss.map(r => `<button class="cell v-${CSS_V[r.veredicto]}" data-i="${rows.indexOf(r)}"
-      title="${esc(`${NOME_V[r.veredicto]} (mar ${NOME_V[r.mar].toLowerCase()}, visibilidade ${NOME_VIS[r.visibilidade].toLowerCase()}) — ${r.motivo}`)}" aria-label="${esc(`${dayLabel(g.day)} ${periodName(r)} ${r.baixa_mar}: ${NOME_V[r.veredicto]}`)}">
-      <b>${esc(r.baixa_mar)}</b><span>${num(r.mare_m)} m</span></button>`).join('') + '</div></td>';
+      title="${esc(`${NOME_V[r.veredicto]} (${eixosTxt(r)}): ${r.motivo}`)}" aria-label="${esc(`${dayLabel(g.day)} ${periodName(r)} ${r.baixa_mar}: ${NOME_V[r.veredicto]}`)}">
+      <b>${esc(r.baixa_mar)}</b><span>${num(r.mare_m)} m</span><em>${esc(NOME_V[r.veredicto])}</em></button>`).join('') + '</div></td>';
   }).join('') + '</tr>';
   document.getElementById('cal').innerHTML = `<thead><tr>${head}</tr></thead><tbody>` +
     line('Dia', ICON.sol, r => r.periodo === 'dia') + line('Noite', ICON.lua, r => r.periodo !== 'dia') + '</tbody>';
@@ -804,44 +1022,14 @@ function render(rows, cfg, start, end, meta) {
     `<div class="vhead"><span></span><span>${ICON.sol} Dia</span><span>${ICON.lua} Noite</span></div>` +
     days.map(g => {
       const wd = new Date(g.day + 'T12:00:00Z').getUTCDay();
-      return `<div class="vrow${wd === 0 || wd === 6 ? ' wkend' : ''}">
+      return `<div class="vrow${wd === 0 || wd === 6 ? ' wkend' : ''}${g.day === hoje ? ' hoje' : ''}">
         <div class="vd">${esc(weekday(g.day))}<b>${+g.day.slice(8, 10)}</b>${MES[+g.day.slice(5, 7) - 1]}</div>
         ${vcell(g, r => r.periodo === 'dia')}${vcell(g, r => r.periodo !== 'dia')}</div>`;
     }).join('');
+}
 
-  // Destaque: a próxima janela boa (excelente ou boa); se não houver, a próxima regular.
-  const next = rows.find(r => ORDEM[r.veredicto] <= ORDEM.BOM) || rows.find(r => r.veredicto === 'REGULAR');
-  const hero = document.getElementById('proxima');
-  if (next) {
-    const c = k => cellStyle(k, next, cfg)[0];
-    const stat = (label, value, color, extra) =>
-      `<div><dt><span class="dot ${color ? 'd-' + color : ''}"></span>${label}</dt><dd>${value}${extra ? `<small>${extra}</small>` : ''}</dd></div>`;
-    hero.className = `hero v-${CSS_V[next.veredicto]}`;
-    hero.dataset.i = rows.indexOf(next);
-    hero.innerHTML = `<div class="main">
-        <p class="k">Próxima ${next.veredicto === 'REGULAR' ? 'janela razoável' : 'boa janela'}</p>
-        <p class="t"><small>${esc(DIA_LONGO(next._day))}</small>${esc(diaMes(next._day))}</p>
-        <p class="when">baixa-mar às ${esc(next.baixa_mar)} · ${periodName(next)}</p>
-        <p class="v"><span class="pill">${esc(NOME_V[next.veredicto])}</span> <small>· confiança ${esc(next.confianca.toLowerCase())}</small></p>
-        <p class="eixos"><span class="vtxt v-${CSS_V[next.mar]}">Mar ${esc(NOME_V[next.mar])}</span>
-          <span class="vtxt v-${CSS_VIS[next.visibilidade]}">Visibilidade ${esc(NOME_VIS[next.visibilidade])}</span></p>
-      </div>
-      <dl>
-        ${stat('Maré', `${num(next.mare_m)} m`, c('mare_m'), 'baixa-mar')}
-        ${stat('Ondas', `${num(next.onda_m, 1)} m`, c('onda_m'), next.onda_de ? `${seta(next._graus.ondas)} de ${esc(next.onda_de)}` : '')}
-        ${stat('Vento', fin(next.vento_kmh) ? `${Math.round(next.vento_kmh)} km/h` : '—', c('vento_kmh'), next.vento_de ? `${seta(next._graus.vento)} de ${esc(next.vento_de)}` : '')}
-        ${stat('Corrente', fin(next.corrente_kmh) ? `${num(next.corrente_kmh, 1)} km/h` : '—', c('corrente_kmh'),
-          next.corrente_kmh === 0 ? 'parada' : next.corrente_de ? `${seta(next._graus.corrente)} de ${esc(next.corrente_de)}` : 'sem previsão')}
-        ${next.periodo !== 'dia' ? stat('Lua', `${Math.round(next.iluminacao_pct)}%`, '', esc(next.lua.toLowerCase())) : ''}
-        <p class="why">${esc(next.motivo.charAt(0).toUpperCase() + next.motivo.slice(1))}.</p>
-      </dl>`;
-  } else hero.innerHTML = '';
-
-  // Seleção inicial: a mesma janela do destaque.
-  const first = next || [...rows].sort((a, b) => ORDEM[a.veredicto] - ORDEM[b.veredicto] || b.nota - a.nota)[0];
-  select(rows.indexOf(first), cfg, false);
-
-  // Tabela completa: data à esquerda; uma linha fina por baixa-mar.
+// Fundo: tabela completa, uma linha fina por baixa-mar.
+function renderTabela(days, cfg) {
   const thead = `<th>data</th>${COLUNAS.map(([, h]) => `<th>${esc(h)}</th>`).join('')}`;
   const body = days.map(g => '<tbody class="dia">' + g.slots.map((r, i) => '<tr>' +
     (i ? '' : `<td class="data" rowspan="${g.slots.length}">${esc(weekday(g.day))}<b>${esc(ddmm(g.day))}</b></td>`) +
@@ -851,7 +1039,7 @@ function render(rows, cfg, start, end, meta) {
       let css, expl;
       if (k === 'veredicto') { css = 'ver v-' + CSS_V[r[k]]; expl = r.motivo; }
       else if (k === 'mar') { css = 'ver v-' + CSS_V[r[k]]; expl = 'Maré, ondas e vento na hora, e corrente.'; }
-      else if (k === 'visibilidade') { css = 'ver v-' + CSS_VIS[r[k]]; expl = 'Vento do sul, ondas dos 3 dias, chuva e direção da corrente.'; }
+      else if (k === 'visibilidade') { css = 'ver v-' + CSS_VIS[r[k]]; expl = 'Ondas dos 5 dias anteriores e vento sul em 7 e em 30 dias.'; }
       else [css, expl] = cellStyle(k, r, cfg);
       const v = r[k];
       const shown = k === 'corrente_de' && r.corrente_kmh === 0 ? 'parada' : v == null ? '—' : typeof v === 'number' ? v.toLocaleString('pt-BR') : k === 'veredicto' || k === 'mar' ? NOME_V[v] : k === 'visibilidade' ? NOME_VIS[v] : v;
@@ -861,10 +1049,53 @@ function render(rows, cfg, start, end, meta) {
   document.getElementById('tabela').innerHTML = `<thead><tr>${thead}</tr></thead>${body}`;
 }
 
+// Linha d'água: as baixa-mares do período em sequência, com o limite de maré; o recife fica abaixo.
+function linhaDagua(rows, cfg, destaque) {
+  if (rows.length < 2) return '';
+  const W = 640, H = 190, top = 26, bot = 160, padX = 14;
+  const t0 = parseLocal(rows[0]._day), t1 = parseLocal(addDays(rows.at(-1)._day, 1));
+  const hs = rows.map(r => r.mare_m);
+  const lo = Math.min(-0.15, ...hs) - 0.05, hi = Math.max(cfg.mare_max + 0.3, ...hs) + 0.05;
+  const x = ms => padX + (W - 2 * padX) * (ms - t0) / (t1 - t0);
+  const y = h => top + (bot - top) * (hi - h) / (hi - lo);
+  const pts = rows.map(r => [x(r._ms), y(r.mare_m)]);
+  // Curva suave (Catmull-Rom) pelos pontos.
+  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let k = 0; k < pts.length - 1; k++) {
+    const [p0, p1, p2, p3] = [pts[k - 1] || pts[k], pts[k], pts[k + 1], pts[k + 2] || pts[k + 1]];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1.map(v => v.toFixed(1))} ${c2.map(v => v.toFixed(1))} ${p2.map(v => v.toFixed(1))}`;
+  }
+  const area = `${d} L${pts.at(-1)[0].toFixed(1)} ${bot + 4} L${pts[0][0].toFixed(1)} ${bot + 4}Z`;
+  const dias = [];
+  for (let dia = rows[0]._day; dia <= rows.at(-1)._day; dia = addDays(dia, 1)) {
+    const xm = x(parseLocal(dia) + 432e5), wd = new Date(dia + 'T12:00:00Z').getUTCDay();
+    dias.push(`<line class="l-sep" x1="${x(parseLocal(dia)).toFixed(1)}" x2="${x(parseLocal(dia)).toFixed(1)}" y1="${top - 10}" y2="${bot + 4}"/>` +
+      `<text class="l-dia${wd === 0 || wd === 6 ? ' fds' : ''}" x="${xm.toFixed(1)}" y="${bot + 22}">${+dia.slice(8, 10)}</text>`);
+  }
+  const yl = y(cfg.mare_max).toFixed(1);
+  const pontos = rows.map((r, k) => {
+    const [px, py] = pts[k];
+    return `<g class="pt v-${CSS_V[r.veredicto]}${r.periodo !== 'dia' ? ' noite' : ''}${r === destaque ? ' prox' : ''}" data-i="${k}" tabindex="0" role="button"
+      aria-label="${esc(`${dayLabel(r._day)} ${periodName(r)}, ${r.baixa_mar}: maré ${num(r.mare_m)} m, ${NOME_V[r.veredicto]}`)}">
+      <title>${esc(`${dayLabel(r._day)}, ${r.baixa_mar}: ${num(r.mare_m)} m, ${NOME_V[r.veredicto]}`)}</title>
+      <circle class="alvo" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="14"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5"/></g>`;
+  }).join('');
+  return `<figure class="linha"><div class="rolar"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Altura de cada baixa-mar nos próximos dias">
+      <path class="l-recife" d="${area}"/>
+      ${dias.join('')}
+      <line class="l-lim" x1="${padX}" x2="${W - padX}" y1="${yl}" y2="${yl}"/>
+      <text class="l-limt" x="${W - padX}" y="${(+yl - 6).toFixed(1)}" text-anchor="end">limite ${num(cfg.mare_max, 1)} m</text>
+      <path class="l-linha" d="${d}"/>
+      ${pontos}</svg></div>
+    <figcaption><span>Altura de cada baixa-mar: quanto mais baixa, melhor para mergulhar</span>
+      <span><i class="leg-dot noite"></i>à noite</span><span><i class="leg-lim"></i>limite de maré</span></figcaption></figure>`;
+}
+
 // Mapinha do Bessa no estilo dos mapas de previsão: grade regular de setinhas apontando para onde
 // o vento (ou a corrente) vai; o mar é tingido pela avaliação da velocidade.
 const MAPA_PONTOS = [[76,18],[106,18],[136,18],[166,18],[196,18],[226,18],[256,18],[286,18],[316,18],[91,48],[121,48],[151,48],[181,48],[211,48],[241,48],[271,48],[301,48],[331,48],[76,78],[106,78],[136,78],[166,78],[196,78],[226,78],[256,78],[286,78],[316,78],[346,78],[91,108],[121,108],[151,108],[181,108],[301,108],[331,108],[136,138],[166,138],[196,138],[226,138],[256,138],[286,138],[316,138],[346,138],[151,168],[181,168],[211,168],[241,168],[271,168],[301,168],[331,168],[196,198],[226,198],[256,198],[286,198],[316,198],[346,198],[181,228],[211,228],[241,228],[271,228],[301,228],[331,228],[196,258],[226,258],[256,258],[286,258],[316,258],[346,258],[181,288],[211,288],[241,288],[271,288],[301,288],[331,288],[166,318],[196,318],[226,318],[256,318],[286,318],[316,318],[346,318],[151,348],[181,348],[211,348],[241,348],[271,348],[301,348],[331,348],[166,378],[196,378]];
-const MAR = '#cfe9f4', SETA = '#6fb0d0';   // mar azul; setas no mesmo tom, mais escuras
+const MAR = '#cbe9e3', SETA = '#5aa8a0';   // mar turquesa claro; setas no mesmo tom, mais escuras
 let mapaModo = 'vento';
 function mapa(r, c) {
   const vento = mapaModo === 'vento';
@@ -889,47 +1120,42 @@ function mapa(r, c) {
       ${setas}
     </svg>
     <figcaption><b>${vento ? 'Vento' : 'Corrente'} ${!vento && vel === 0 ? 'parada' : esc(valor) + (de ? ' de ' + esc(de) : '')}</b>
-      ${aval ? `<span class="dot d-${corDir}"></span>${aval}` : ''}
-      ${fin(vel) ? `<span class="dot d-${corVel}"></span>${{verde: 'velocidade ok', amarelo: 'velocidade no limite', vermelho: 'forte demais'}[corVel] || ''}` : ''}
+      ${aval ? `<span class="par"><span class="dot d-${corDir}"></span>${aval}</span>` : ''}
+      ${fin(vel) ? `<span class="par"><span class="dot d-${corVel}"></span>${{verde: 'velocidade ok', amarelo: 'velocidade no limite', vermelho: 'forte demais'}[corVel] || ''}</span>` : ''}
       <small>Setas apontam para onde ${vento ? 'o vento sopra' : 'a corrente vai'}.</small></figcaption></figure>`;
 }
 
-// Painel de detalhe da janela escolhida.
-let selecionada = -1;
-function select(i, cfg = lastCfg, scroll = true) {
+
+// Gaveta com as condições da janela escolhida (lateral no computador, painel de baixo no celular).
+let selecionada = -1, origem = null;
+function select(i, cfg = lastCfg, abrir = true) {
   const r = rowsShown[i];
   if (!r) return;
   selecionada = i;
-  document.querySelectorAll('.cell.sel').forEach(el => el.classList.remove('sel'));
-  document.querySelectorAll(`.cell[data-i="${i}"]`).forEach(el => el.classList.add('sel'));
+  document.querySelectorAll('.cell.sel,.pt.sel').forEach(el => el.classList.remove('sel'));
+  document.querySelectorAll(`.cell[data-i="${i}"],.pt[data-i="${i}"]`).forEach(el => el.classList.add('sel'));
   const c = k => cellStyle(k, r, cfg)[0];
-  const worst = (...cs) => cs.sort((a, b) => ['verde', 'amarelo', 'vermelho', 'sem-dados'].indexOf(b) -
-    ['verde', 'amarelo', 'vermelho', 'sem-dados'].indexOf(a))[0];
   const item = (label, value, color, extra = '') =>
     `<div><dt>${label}</dt><dd><span class="dot ${color ? 'd-' + color : ''}"></span>${value}${extra ? ` <small>${extra}</small>` : ''}</dd></div>`;
-  const speed = (v, d, dir) => (fin(v) ? `${num(v, d)} km/h` : 'sem previsão');
-  const anchor = r._day;
+  const speed = (v, d) => (fin(v) ? `${num(v, d)} km/h` : 'sem previsão');
   const det = document.getElementById('detalhe');
   const aberto = det.classList.contains('open'), topo = det.scrollTop;
-  det.className = `det v-${CSS_V[r.veredicto]}${aberto ? ' open' : ''}`;
-  det.innerHTML = `<button type="button" class="fechar" aria-label="Fechar">×</button><div>
-      <p class="when">${esc(DIA_LONGO(r._day))}</p>
-      <p class="big">${esc(diaMes(r._day))}</p>
-      <p class="hr">baixa-mar às ${esc(r.baixa_mar)} · ${periodName(r)}</p>
-      <p class="note">sol nasce ${esc(r._sol[0])} · se põe ${esc(r._sol[1])}</p>
-      <p><span class="vtxt v-${CSS_V[r.veredicto]}">${esc(NOME_V[r.veredicto])}</span>
-        <span class="note"> · nota ${num(r.nota, 1)} · confiança ${esc(r.confianca.toLowerCase())}</span></p>
-      <p class="eixos"><span class="vtxt v-${CSS_V[r.mar]}">Mar ${esc(NOME_V[r.mar])}</span>
-        <span class="vtxt v-${CSS_VIS[r.visibilidade]}">Visibilidade ${esc(NOME_VIS[r.visibilidade])}</span></p>
-      <p class="why">${esc(r.motivo.charAt(0).toUpperCase() + r.motivo.slice(1))}.</p>
-    </div>
+  det.className = `gaveta v-${CSS_V[r.veredicto]}${aberto ? ' open' : ''}`;
+  det.innerHTML = `<button type="button" class="fechar" aria-label="Fechar">×</button>
+    <p class="when">${esc(DIA_LONGO(r._day))}</p>
+    <h2 class="big" id="g-titulo">${esc(diaExtenso(r._day))}</h2>
+    <p class="hr">${iconOf(r)} Mergulho ${esc(janela(r))}</p>
+    <p class="note">Baixa-mar às ${esc(r.baixa_mar)}. Sol nasce às ${esc(r._sol[0])} e se põe às ${esc(r._sol[1])}.</p>
+    <p class="ver"><span class="pill">${esc(NOME_V[r.veredicto])}</span>
+      <span class="note">nota ${num(r.nota, 1)}, confiança ${esc(r.confianca.toLowerCase())}</span></p>
+    <p class="why">${esc(frase(r.motivo))}</p>
     <dl>
-      <div class="grp"><span class="vtxt v-${CSS_V[r.mar]}">Mar · ${esc(NOME_V[r.mar])}</span></div>
+      <div class="grp"><span class="vtxt v-${CSS_V[r.mar]}">Mar ${esc(NOME_V[r.mar].toLowerCase())}</span></div>
       ${item('Maré', `${num(r.mare_m)} m`, c('mare_m'))}
       ${item('Ondas', `${num(r.onda_m)} m`, c('onda_m'), fin(r.onda_periodo_s) ? `${seta(r._graus.ondas)} de ${esc(r.onda_de)}, ${num(r.onda_periodo_s, 1)} s` : '')}
       ${item('Vento', speed(r.vento_kmh, 1), c('vento_kmh'), r.vento_de ? `${seta(r._graus.vento)} de ${esc(r.vento_de)}` : '')}
       ${item('Corrente', speed(r.corrente_kmh, 2), c('corrente_kmh'), r.corrente_kmh === 0 ? 'parada' : '')}
-      <div class="grp"><span class="vtxt v-${CSS_VIS[r.visibilidade]}">Visibilidade · ${esc(NOME_VIS[r.visibilidade])}</span></div>
+      <div class="grp"><span class="vtxt v-${CSS_VIS[r.visibilidade]}">Visibilidade ${esc(NOME_VIS[r.visibilidade].toLowerCase())}</span></div>
       ${item('Ondas nos 5 dias', r.onda_5d_m == null ? '—' : `${num(r.onda_5d_m, 2)} m`, c('onda_5d_m'), 'média')}
       ${item('Vento sul em 7 dias', r.sul_7d_pct == null ? '—' : `${r.sul_7d_pct}%`, c('sul_7d_pct'), 'das horas')}
       ${item('Vento sul em 30 dias', r.sul_30d_pct == null ? '—' : `${r.sul_30d_pct}%`, c('sul_30d_pct'), 'das horas')}
@@ -938,18 +1164,19 @@ function select(i, cfg = lastCfg, scroll = true) {
       ${item('Lua', `${Math.round(r.iluminacao_pct)}%`, '', esc(r.lua.toLowerCase()))}
     </dl>
     ${mapa(r, c)}`;
-  if (!scroll) { det.scrollTop = topo; return; }
-  if (MOBILE.matches) {   // no celular o detalhe sobe como um painel
-    det.classList.add('open'); document.getElementById('veu').classList.add('open');
-    document.documentElement.classList.add('travado');
-    det.scrollTop = 0; det.querySelector('.fechar').focus({preventScroll: true});
-  } else det.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  if (!abrir) { det.scrollTop = topo; return; }
+  if (!aberto) origem = document.activeElement;
+  det.classList.add('open'); document.getElementById('veu').classList.add('open');
+  document.documentElement.classList.add('travado');
+  det.scrollTop = 0; det.querySelector('.fechar').focus({preventScroll: true});
 }
-const MOBILE = matchMedia('(max-width:760px)');
 function closeSheet() {
-  document.getElementById('detalhe').classList.remove('open');
+  const det = document.getElementById('detalhe');
+  if (!det.classList.contains('open')) return;
+  det.classList.remove('open');
   document.getElementById('veu').classList.remove('open');
   document.documentElement.classList.remove('travado');
+  origem?.focus?.({preventScroll: true}); origem = null;
 }
 
 // Agrupa as baixa-mares pela data do calendário (a partir de 00:00 já é o dia seguinte).
@@ -985,19 +1212,43 @@ function downloadCSV() {
 // ---------------------------------------------------------------- inicialização
 store.del('config');   // critérios salvos por versões anteriores da página não são mais usados
 document.getElementById('csv').addEventListener('click', downloadCSV);
-for (const id of ['cal', 'calv', 'tops', 'proxima'])
-  document.getElementById(id).addEventListener('click', e => {
-    const el = e.target.closest('[data-i]');
-    if (el) select(+el.dataset.i);
-  });
-document.getElementById('veu').addEventListener('click', closeSheet);
-document.getElementById('detalhe').addEventListener('click', e => {
-  if (e.target.closest('.fechar')) return closeSheet();
-  const modo = e.target.closest('[data-modo]');
-  if (modo) { mapaModo = modo.dataset.modo; select(selecionada, lastCfg, false); }
+document.getElementById('corte').innerHTML = corteRecife(null, CONFIG);
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-atualizar]')) return run();
+  const det = document.getElementById('detalhe');
+  if (det.contains(e.target)) {
+    if (e.target.closest('.fechar')) return closeSheet();
+    const modo = e.target.closest('[data-modo]');
+    if (modo) { mapaModo = modo.dataset.modo; select(selecionada, lastCfg, false); }
+    return;
+  }
+  const el = e.target.closest('[data-i]');
+  if (el) select(+el.dataset.i);
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
-MOBILE.addEventListener('change', closeSheet);
+document.addEventListener('keydown', e => {
+  const det = document.getElementById('detalhe');
+  if (e.key === 'Escape') return closeSheet();
+  const pt = e.target.closest?.('.pt');
+  if (pt && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return select(+pt.dataset.i); }
+  if (e.key === 'Tab' && det.classList.contains('open')) {   // mantém o foco dentro da gaveta aberta
+    const f = [...det.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')];
+    if (!f.length) return;
+    if (!det.contains(document.activeElement)) { e.preventDefault(); f[0].focus(); }
+    else if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
+    else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
+  }
+});
+document.getElementById('veu').addEventListener('click', closeSheet);
+// Régua de profundidade: marca a seção que está no meio da tela.
+const regua = [...document.querySelectorAll('.regua a')];
+const vista = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) regua.forEach(a => a.setAttribute('aria-current', String(a.hash === '#' + en.target.id)));
+}), {rootMargin: '-45% 0px -50% 0px'});
+for (const id of ['melhores', 'proximos', 'tabela-sec']) vista.observe(document.getElementById(id));
+addEventListener('scroll', () => {
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4)
+    regua.forEach((a, k) => a.setAttribute('aria-current', String(k === regua.length - 1)));
+}, {passive: true});
 run();
 </script>
 </body>
